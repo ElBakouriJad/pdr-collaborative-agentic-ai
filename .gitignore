@@ -1,0 +1,21 @@
+# Site généré par `mkdocs build`
+site/
+
+# Environnements Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Éditeurs et systèmes
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets : ne jamais commiter de clés d'API
+.env
+*.key
