@@ -69,7 +69,4 @@ mkdocs build    # génère le site statique dans site/
 
 - **Vendredi 8 janvier 2027** : rendu de la synthèse bibliographique, de la proposition d'action et du planning.
 - 18 janvier 2027 : retour des évaluations.
-
-## Utilisation d'outils d'IA
-
-Le squelette de ce dépôt a été initialisé avec l'aide de Claude (assistant IA d'Anthropic). Les textes laissés en `À compléter` ou marqués « proposition de départ » doivent être remplacés ou validés par l'équipe. Toute utilisation d'IA pour la rédaction du contenu sera précisée ici.
+- 
