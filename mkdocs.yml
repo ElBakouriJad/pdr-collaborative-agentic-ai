@@ -1,0 +1,40 @@
+site_name: PDR Collaborative Agentic AI (sous-projet 2)
+site_description: Synthèse bibliographique, PDR 2026-2027, IMT Nord Europe, parcours RAISE
+# repo_url: https://github.com/<compte>/<depot>   # à décommenter une fois le dépôt créé
+
+theme:
+  name: material
+  language: fr
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+
+nav:
+  - Accueil: index.md
+  - Motivation:
+      - motivation/index.md
+      - Questions de recherche: motivation/questions-de-recherche.md
+      - Éléments de réponse:
+          - motivation/elements-de-reponse/index.md
+          - Élément 1 (à nommer): motivation/elements-de-reponse/element-1.md
+  - Bibliographie:
+      - bibliographie/index.md
+      - Modèle de fiche de lecture: bibliographie/fiche-modele.md
+  - Proposition d'action: proposition-action.md
+  - Planning: planning.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.superfences
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
