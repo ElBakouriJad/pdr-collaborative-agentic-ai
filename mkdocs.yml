@@ -18,9 +18,14 @@ nav:
       - Éléments de réponse:
           - motivation/elements-de-reponse/index.md
           - Élément 1 (à nommer): motivation/elements-de-reponse/element-1.md
+          - Spécialiser un agent: motivation/elements-de-reponse/specialiser.md
   - Bibliographie:
       - bibliographie/index.md
       - Modèle de fiche de lecture: bibliographie/fiche-modele.md
+      - Agent-Diff: bibliographie/agent-diff.md
+      - CloudAPIBench: bibliographie/cloudapibench.md
+      - Revue sur les agents LLM: bibliographie/revue-agents-llm.md
+      - Revue sur l'apprentissage d'outils: bibliographie/revue-apprentissage-outils.md
   - Proposition d'action: proposition-action.md
   - Planning: planning.md
 
