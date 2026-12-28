@@ -5,74 +5,65 @@
 Cette page traite la première moitié de la question ; l'évaluation aura sa propre page. La connexion technique (API, MCP) et le dialogue avec les utilisateurs ou d'autres agents relèvent des deux autres parties du groupe.
 
 !!! info "Exemple fil rouge : Maire de Lille"
-    Notre projet est un agent à qui l'on demande, par exemple, « et si on fermait cette rue aux voitures ? ». Il lance une simulation avec **SUMO**, un simulateur de trafic libre, compare la situation avant et après, puis explique le résultat. Les fonctions citées sur cette page sont celles que nous imaginons : elles ne sont pas encore développées.
+    Notre projet est un agent à qui l'on demande, par exemple, « et si on fermait cette rue aux voitures ? ». Il lance une simulation avec **SUMO**, un simulateur de trafic libre, compare la situation avant et après, puis explique le résultat. Les outils cités sur cette page sont ceux que nous imaginons : ils ne sont pas encore développés. Les définitions de travail et les choix pour le prototype sont des propositions, à valider en groupe.
+
+La réponse avance en quatre temps : pourquoi spécialiser (section 1), spécialiser sans réentraîner (section 2), puis par les connaissances ou l'entraînement, et enfin choisir la boucle de l'agent et le modèle. Une comparaison finale servira à recommander une voie pour le semestre 2.
 
 ## 1. Cadre : pourquoi un LLM généraliste ne suffit pas
 
 ### Réponse courte
 
-Un LLM généraliste sait appeler un service en général. Il n'est fiable que sur les services souvent rencontrés pendant son entraînement. Or le service que l'on veut « agentifier » est souvent récent, interne ou peu documenté en ligne. **Spécialiser, c'est donc apporter la connaissance qui manque, et seulement celle-là**, puis mesurer le gain.
+Un LLM généraliste se débrouille avec les services qu'il a souvent rencontrés pendant son entraînement, beaucoup moins avec les autres. Or le service que l'on veut « agentifier » est souvent récent, interne ou peu documenté en ligne. **Spécialiser, c'est donc apporter la connaissance qui manque, et seulement celle-là**, puis mesurer le gain.
 
 ### De quoi parle-t-on ?
 
 | Terme | Sens retenu ici | Dans Maire de Lille |
 |---|---|---|
 | **LLM** | Modèle de langage entraîné sur de très grands volumes de texte, qui produit du texte à partir d'un texte d'entrée | Le modèle qui lit la question de l'utilisateur |
-| **Outil** | Moyen externe qui étend ce que peut faire le LLM ; chaque API compte comme un outil[^qu] | La fonction qui ferme une rue, celle qui lance la simulation |
+| **Outil** | Moyen externe qui étend ce que peut faire le LLM ; chaque API compte comme un outil[^qu] | L'action qui compare le trafic avec et sans une rue |
 | **Agent** | Système placé dans un environnement, qui le perçoit et agit sur lui (Franklin et Graesser, cités par Wang et al.[^wang]) ; ici, un LLM qui choisit et appelle des outils | Le LLM, ses outils et la boucle qui les relie |
-| **Spécialisation** | *Définition de travail, à valider par le groupe* : tout apport qui améliore les résultats de l'agent sur un service donné, avec ou sans modification du modèle | Expliquer à l'agent que les trajets comparés doivent être les mêmes avant et après |
+| **Spécialisation** | Définition de travail : tout apport qui améliore les résultats de l'agent sur un service donné, avec ou sans modification du modèle | Expliquer à l'agent que les trajets comparés doivent être les mêmes avant et après |
 
 ### Un désaccord apparent entre les sources
 
 Pour Wang et al.[^wang], les connaissances acquises à l'entraînement permettent à un agent d'agir de façon informée sans entraînement propre au domaine. Deux mesures montrent que cela dépend du service.
 
-- **Selon la popularité de l'API.** CloudAPIBench[^jain] teste des appels à des API de cloud (AWS et Azure). GPT-4o produit 93,66 % d'appels valides sur les API fréquentes dans le code public, mais 38,58 % sur les API rares (dix occurrences au plus).
+- **Selon la popularité de l'API.** CloudAPIBench[^jain] teste des appels à des API de cloud (AWS et Azure). GPT-4o produit 94 % d'appels valides sur les API fréquentes dans le code public, mais 39 % sur les API rares (dix occurrences au plus).
 - **Selon la date de l'API.** Agent-Diff[^pysklo] compare des agents avec et sans documentation. Sur Box, une partie des fonctions (« Hub ») est sortie en juillet 2025, après l'entraînement de la plupart des modèles testés. La documentation y fait gagner 19,0 points de score, contre 3,4 sur les autres fonctions de Box.
 
 Les tâches et les mesures diffèrent, mais le constat converge : l'aide sert surtout là où le modèle n'a pas pu apprendre.
 
 ### Donner plus d'informations n'est pas toujours mieux
 
-Sur ce point, les résultats divergent.
+Sur ce point, les résultats divergent. Les valeurs sont arrondies ici ; les chiffres exacts sont dans les fiches.
 
 | Apport testé | Effet mesuré | Source |
 |---|---|---|
-| Documentation ajoutée à chaque appel | GPT-4o : API rares de 38,58 % à 47,94 %, mais API fréquentes de 93,66 % à 54,63 % | CloudAPIBench[^jain] |
-| Documentation ajoutée seulement en cas de doute | GPT-4o : 55,43 % sur les rares, 94,15 % sur les fréquentes | CloudAPIBench[^jain] |
+| Documentation ajoutée à chaque appel | GPT-4o : API rares de 39 % à 48 %, mais API fréquentes de 94 % à 55 % | CloudAPIBench[^jain] |
+| Documentation ajoutée seulement en cas de doute | GPT-4o : 55 % sur les rares, 94 % sur les fréquentes | CloudAPIBench[^jain] |
 | Documentation utile à la tâche | +7,0 points de tâches réussies, en moyenne | Agent-Diff[^pysklo] |
 | Toute la documentation | +6,8 points de tâches réussies, en moyenne | Agent-Diff[^pysklo] |
 
-Dans CloudAPIBench, une documentation parfois hors sujet détourne le modèle de ce qu'il savait déjà. Dans Agent-Diff, tout donner ne pénalise presque pas la réussite. *Notre interprétation* : le premier test juge un appel unique, alors que l'agent du second peut lire l'erreur et recommencer.
+Dans CloudAPIBench, une documentation parfois hors sujet détourne le modèle de ce qu'il savait déjà. Dans Agent-Diff, tout donner ne pénalise presque pas la réussite. Nous y voyons une raison possible : le premier test juge un appel unique, alors que l'agent du second peut lire l'erreur et recommencer. Pouvoir se corriger compterait donc autant que la documentation, ce que la section 2 examine.
 
 ### Limites
 
 - **« Valide » ne veut pas dire « juste ».** CloudAPIBench vérifie le nom et les paramètres de l'appel, sans contacter le service. Dans notre projet, fermer la mauvaise rue serait un appel valide.
 - **Un généraliste n'est pas nul.** Sans documentation, le meilleur modèle d'Agent-Diff réussit 76 % des tâches en explorant l'API. Le problème est la fiabilité : une tâche sur quatre échoue encore.
-- **Notre cas est mixte.** SUMO est un logiciel public et documenté : un LLM en connaît peut-être déjà une partie. En revanche, il ne peut pas connaître les outils que nous écrirons. *C'est une hypothèse, à vérifier par le test sans spécialisation.*
+- **Notre cas est mixte.** SUMO est un logiciel public et documenté : un LLM en connaît peut-être déjà une partie. En revanche, il ne peut pas connaître les outils que nous écrirons. C'est une hypothèse, que le test sans spécialisation permettra de vérifier.
 - **La portée est incertaine.** Agent-Diff est une prépublication. Ses fonctions « Hub » peuvent être plus difficiles, et pas seulement plus récentes. Aucune des deux études ne porte sur un simulateur : les appliquer à notre cas est une extrapolation.
 
 ### Conséquence pour le prototype
 
-*Proposition, à valider par le groupe* : mesurer d'abord le modèle **sans** spécialisation, avec seulement le nom des outils. Ajouter ensuite un apport à la fois et calculer son gain :
+Il faut d'abord mesurer le modèle **sans** spécialisation, avec seulement le nom des outils, puis ajouter un apport à la fois et calculer son gain :
 
 $$
-\Delta = R_{\text{spécialisé}} - R_{\text{généraliste}}
+\Delta = R_{\text{avec l'apport}} - R_{\text{sans l'apport}}
 $$
 
-où \(R\) est le pourcentage de tâches réussies sur la même liste de tâches. Si \(\Delta\) est proche de zéro, on retire l'apport. Le premier à tester est la spécification des fonctions (noms et paramètres). Dans CloudAPIBench, sur un petit modèle (StarCoder2-3B) et si la bonne page est toujours trouvée, elle fait presque aussi bien que la documentation complète (86,82 % contre 88,75 % d'appels valides), avec treize fois moins de texte.
+où \(R\) est le pourcentage de tâches réussies sur la même liste de tâches. Si \(\Delta\) est trop faible pour être distingué du hasard, on retire l'apport.
 
-### Méthode de recherche des sources
-
-- **Recherche** : premier passage le 27 décembre 2026 avec un moteur de recherche web, puis lecture sur arXiv. Google Scholar, ACM et IEEE restent à interroger.
-- **Mots-clés** : *tool learning survey*, *API hallucination documentation*, *function calling benchmark*, *LLM agents enterprise API*, *LLM-based autonomous agents survey*.
-- **Critères** : article évalué par les pairs, documentation officielle ou dépôt reconnu ; au moins une source de 2025-2026 ; chiffres vérifiables dans le texte. Prépublications et liens avec un vendeur sont signalés.
-
-### Plan de la réponse
-
-1. Spécialiser **sans réentraîner**, par les instructions et l'interface des outils.
-2. Spécialiser par les **connaissances** (recherche dans la documentation) ou par l'**entraînement** (ajustement du modèle). Les deux revues[^qu][^wang] notent que cette seconde voie demande un modèle ouvert.
-3. Choisir la **boucle de l'agent** et le modèle.
-4. **Comparer** ces voies et recommander un choix pour le semestre 2.
+Le premier apport à tester est la spécification des fonctions (noms et paramètres), parce qu'elle coûte peu. Dans CloudAPIBench, elle fait presque aussi bien que la documentation complète (87 % contre 89 % d'appels valides) avec treize fois moins de texte. Ce résultat porte sur un petit modèle, StarCoder2-3B, et suppose que la bonne page est toujours trouvée. La section 2 montre qu'il ne suffit pas dès que l'on juge la tâche entière.
 
 ## 2. Spécialiser sans réentraîner : les instructions et l'interface
 
@@ -95,14 +86,27 @@ Dans SWE-agent[^yang], un agent corrige des programmes. Les auteurs gardent le m
 
 Un mauvais outil peut même nuire : une recherche qui montre les résultats un par un donne 12,0 %, moins que sans outil de recherche (15,7 %).
 
-SUMO-MCP[^ye] va dans le même sens sur notre simulateur. Avec des outils dédiés, l'agent fait en moyenne 5,0 appels, contre 12,6 en ligne de commande. Quand tous les outils sont chargés d'avance, il en oublie parfois. Mais cet essai est mince : cinq zones urbaines, sans taux de réussite publié.
+SUMO-MCP[^ye] va dans le même sens sur notre simulateur. Avec des outils dédiés, l'agent fait en moyenne 5 appels, contre 13 environ en ligne de commande. Quand tous les outils sont chargés d'avance, les auteurs observent qu'il en oublie parfois. Mais cet essai est mince : cinq zones urbaines, sans taux de réussite publié.
 
 ### Faut-il tout décrire ?
 
 Hasan et al.[^hasan] font réécrire par un LLM les descriptions d'outils d'un benchmark. Sur 24 couples modèle-domaine, 13 progressent et 4 reculent. Le nombre d'étapes augmente de 67 % (médiane).
 
-- **Accord avec SWE-agent : les exemples sont secondaires.** Les retirer des descriptions ne dégrade pas les résultats de façon statistiquement établie. Dans SWE-agent, la démonstration rapporte 3,7 points avec un simple terminal, mais 1,7 avec la bonne interface. *Notre lecture* : l'exemple compense en partie une interface difficile.
+- **Accord avec SWE-agent : les exemples sont secondaires.** Les retirer des descriptions ne dégrade pas les résultats de façon statistiquement établie. Dans SWE-agent, la démonstration rapporte 3,7 points avec un simple terminal, mais 1,7 avec la bonne interface. L'exemple semble donc compenser en partie une interface difficile.
 - **Nuance avec la section 1 : les paramètres ne suffisent pas.** Dans CloudAPIBench[^jain], la spécification suffisait presque pour un appel *valide*. Pour réussir une *tâche* de finance (GPT-4.1), but et paramètres donnent 40,0 %, comme les descriptions d'origine ; but et consignes d'usage donnent 67,5 %. Ce n'est pas une règle : en navigation, la description complète gagne (31,0 % contre 20,0 %).
+
+### Un essai sur SUMO : l'erreur que l'agent n'aurait pas vue
+
+Nous avons fermé une rue dans une petite ville fictive en grille, avec 1 200 trajets (script `src/essai_sumo.py`).
+
+| Méthode | Durée moyenne avant | Après | Ce qu'on en conclurait |
+|---|---|---|---|
+| Rue supprimée du réseau | 75,8 s | 71,5 s | Fermer la rue fluidifie le trafic |
+| Mêmes trajets, rue évitée (5 tirages) | 73,9 à 77,0 s | 75,3 à 77,8 s | Les trajets s'allongent de 0,7 à 1,5 s |
+
+La première conclusion est fausse. Sur les 1 200 trajets, 84 partaient de la rue supprimée ou y arrivaient : SUMO les a tronqués, et leur durée moyenne est passée de 73 à 11 s. Celle des 1 116 autres n'a pas bougé. SUMO le signale par des avertissements, mais notre premier script les masquait.
+
+Un agent qui ne reçoit que la moyenne annoncerait donc l'inverse de la réalité, sans avoir commis d'erreur d'appel. Cela rejoint SWE-agent sur un point : **la qualité du retour compte autant que celle de l'outil**. L'essai reste modeste : une ville inventée, une seule rue, aucun LLM.
 
 ### Limites
 
@@ -113,17 +117,29 @@ Hasan et al.[^hasan] font réécrire par un LLM les descriptions d'outils d'un b
 
 ### Conséquence pour le prototype
 
-*Proposition, à valider par le groupe ; noms et messages inventés.* Offrir une seule action, `tester_fermeture(rue)`, qui simule avant et après avec les mêmes trajets, puis renvoie quelques indicateurs.
+Nous proposons une seule action, `tester_fermeture(rue)`. Elle simule avant et après avec les mêmes trajets, puis renvoie quelques indicateurs et les avertissements de SUMO. L'agent n'a plus à penser lui-même à la règle des trajets identiques : l'outil l'impose.
 
 ```text
 Description : compare le trafic avant et après la fermeture d'une rue.
 Quand l'utiliser : pour une question « et si on fermait... ».
 Consigne : une seule rue par appel.
 Limite : trafic synthétique ; donne une tendance, pas une prévision.
+Résultat : durée moyenne avant et après, trajets comparés, trajets écartés, avertissements.
 Erreur renvoyée : « Rue inconnue. Noms proches : ... Demander à l'utilisateur. »
 ```
 
-Nous comparerions trois versions : nom et paramètres seuls ; avec but et consignes ; avec garde-fou en plus. Attention à la taille du test : avec 20 tâches, une seule réussite de plus vaut 5 points. Un effet de 3 points, comme celui du garde-fou de SWE-agent, y serait invisible.
+Ce choix a un prix : l'agent ne saura répondre qu'à cette famille de questions. Nous préférons commencer par une action fiable, puis en ajouter.
+
+Pour mesurer chaque apport, quatre versions seraient comparées :
+
+| Version | Ce que reçoit l'agent |
+|---|---|
+| 0 | Le nom de l'outil |
+| 1 | + les paramètres |
+| 2 | + le but et les consignes d'usage |
+| 3 | + le garde-fou et les avertissements |
+
+Attention à la taille du test : avec 20 tâches, une seule réussite de plus vaut 5 points. Un effet de 3 points, comme celui du garde-fou de SWE-agent, y serait invisible.
 
 [^qu]: C. Qu et al., *Tool Learning with Large Language Models: A Survey*, Frontiers of Computer Science, 2025, [arXiv:2405.17935](https://arxiv.org/abs/2405.17935). Article de revue. [Fiche](../../bibliographie/revue-apprentissage-outils.md).
 [^wang]: L. Wang et al., *A Survey on Large Language Model based Autonomous Agents*, Frontiers of Computer Science, 2024, [arXiv:2308.11432](https://arxiv.org/abs/2308.11432). Article de revue. [Fiche](../../bibliographie/revue-agents-llm.md).

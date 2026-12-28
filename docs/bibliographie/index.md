@@ -4,7 +4,6 @@ Une fiche de lecture par source (article, documentation, dépôt de code). Le mo
 
 | Source | Type | Lu par | Fiche |
 |---|---|---|---|
-| À compléter | | | |
 | Pysklo et al., *Agent-Diff* (2026) | Prépublication | À compléter | [Fiche](agent-diff.md) |
 | Jain et al., *CloudAPIBench* (ICSE 2025) | Article | À compléter | [Fiche](cloudapibench.md) |
 | Wang et al., agents autonomes à base de LLM (2024) | Article de revue | À compléter | [Fiche](revue-agents-llm.md) |
@@ -14,3 +13,9 @@ Une fiche de lecture par source (article, documentation, dépôt de code). Le mo
 | Ye et al., *SUMO-MCP* (2025) | Prépublication | À compléter | [Fiche](sumo-mcp.md) |
 
 Sources déjà citées dans la fiche du sujet, à lire en priorité : MCP (Model Context Protocol), A2A (Agent2Agent), DDS (Data Distribution Service).
+
+## Méthode de recherche (partie « Spécialiser »)
+
+- **Recherche** : premier passage le 27 décembre 2026 avec un moteur de recherche web, puis lecture sur arXiv. Google Scholar, ACM et IEEE restent à interroger.
+- **Mots-clés** : *tool learning survey*, *API hallucination documentation*, *function calling benchmark*, *LLM agents enterprise API*, *LLM-based autonomous agents survey*.
+- **Critères** : article évalué par les pairs, documentation officielle ou dépôt reconnu ; au moins une source de 2025-2026 ; chiffres vérifiables dans le texte. Prépublications et liens avec un vendeur sont signalés.

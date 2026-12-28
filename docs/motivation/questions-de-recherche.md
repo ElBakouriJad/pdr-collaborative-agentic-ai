@@ -2,7 +2,7 @@
 
 Les questions que la bibliographie doit éclairer.
 
-!!! warning "Propositions de départ rédigées par l'assistant IA, à valider ou remplacer par l'équipe"
+!!! warning "Propositions de départ, à valider par le groupe et l'encadrant"
     Elles s'appuient sur l'intitulé du sujet et sur la fiche du PDR. Elles n'ont pas encore été discutées avec l'encadrant.
 
 1. Quelles approches existent pour exposer un logiciel, une librairie, une commande ou une web-app à un LLM ?
