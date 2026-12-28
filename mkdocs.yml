@@ -26,6 +26,9 @@ nav:
       - CloudAPIBench: bibliographie/cloudapibench.md
       - Revue sur les agents LLM: bibliographie/revue-agents-llm.md
       - Revue sur l'apprentissage d'outils: bibliographie/revue-apprentissage-outils.md
+      - SWE-agent: bibliographie/swe-agent.md
+      - Descriptions d'outils MCP: bibliographie/descriptions-outils-mcp.md
+      - SUMO-MCP: bibliographie/sumo-mcp.md
   - Proposition d'action: proposition-action.md
   - Planning: planning.md
 

@@ -74,7 +74,61 @@ où \(R\) est le pourcentage de tâches réussies sur la même liste de tâches.
 3. Choisir la **boucle de l'agent** et le modèle.
 4. **Comparer** ces voies et recommander un choix pour le semestre 2.
 
+## 2. Spécialiser sans réentraîner : les instructions et l'interface
+
+### Réponse courte
+
+On peut spécialiser un agent sans toucher au modèle, en soignant ce qu'il lit et ce qu'il peut faire. Nous défendons une **interface courte plutôt qu'un long mode d'emploi** : peu d'actions, des réponses brèves, des erreurs bloquées tôt. Les descriptions d'outils aident aussi, mais les allonger ne suffit pas.
+
+Yang et al.[^yang] appellent **interface agent-ordinateur** l'ensemble des commandes offertes au LLM et la forme des réponses qu'il reçoit. Le **prompt système** est la consigne permanente donnée au modèle.
+
+### Ce que l'on peut régler
+
+Dans SWE-agent[^yang], un agent corrige des programmes. Les auteurs gardent le même modèle (GPT-4 Turbo) et modifient un élément de l'interface à la fois. Avec l'interface complète, il résout 18,0 % des 300 tâches.
+
+| Réglage | Modification testée | Tâches résolues |
+|---|---|---|
+| Regrouper les actions | Sans la commande d'édition dédiée | 10,3 % |
+| Doser la réponse | Fichier entier affiché, au lieu de 100 lignes | 12,7 % |
+| Bloquer les erreurs | Sans le **garde-fou** qui refuse une modification fautive et l'explique | 15,0 % |
+| Montrer un exemple | Sans la démonstration d'une tâche réussie | 16,3 % |
+
+Un mauvais outil peut même nuire : une recherche qui montre les résultats un par un donne 12,0 %, moins que sans outil de recherche (15,7 %).
+
+SUMO-MCP[^ye] va dans le même sens sur notre simulateur. Avec des outils dédiés, l'agent fait en moyenne 5,0 appels, contre 12,6 en ligne de commande. Quand tous les outils sont chargés d'avance, il en oublie parfois. Mais cet essai est mince : cinq zones urbaines, sans taux de réussite publié.
+
+### Faut-il tout décrire ?
+
+Hasan et al.[^hasan] font réécrire par un LLM les descriptions d'outils d'un benchmark. Sur 24 couples modèle-domaine, 13 progressent et 4 reculent. Le nombre d'étapes augmente de 67 % (médiane).
+
+- **Accord avec SWE-agent : les exemples sont secondaires.** Les retirer des descriptions ne dégrade pas les résultats de façon statistiquement établie. Dans SWE-agent, la démonstration rapporte 3,7 points avec un simple terminal, mais 1,7 avec la bonne interface. *Notre lecture* : l'exemple compense en partie une interface difficile.
+- **Nuance avec la section 1 : les paramètres ne suffisent pas.** Dans CloudAPIBench[^jain], la spécification suffisait presque pour un appel *valide*. Pour réussir une *tâche* de finance (GPT-4.1), but et paramètres donnent 40,0 %, comme les descriptions d'origine ; but et consignes d'usage donnent 67,5 %. Ce n'est pas une règle : en navigation, la description complète gagne (31,0 % contre 20,0 %).
+
+### Limites
+
+- **Un chiffre à prendre avec prudence.** Hasan et al. annoncent un gain médian de 5,85 points. En reprenant leur tableau 7, nous trouvons 2,57 points sur les 23 couples mesurés, sans retrouver leur mode de calcul. De plus, pour trois modèles sur quatre, le score de départ vient d'une autre étude.
+- **L'effet du prompt système reste inconnu.** Aucune de ces trois études ne mesure son effet seul.
+- **Le transfert reste à prouver.** SWE-agent porte sur du code et des modèles de 2024. Les deux autres sources sont des prépublications.
+- **Une bonne interface n'empêche pas une mauvaise explication.** Aucune de ces études ne vérifie si le texte final est fidèle aux chiffres du simulateur.
+
+### Conséquence pour le prototype
+
+*Proposition, à valider par le groupe ; noms et messages inventés.* Offrir une seule action, `tester_fermeture(rue)`, qui simule avant et après avec les mêmes trajets, puis renvoie quelques indicateurs.
+
+```text
+Description : compare le trafic avant et après la fermeture d'une rue.
+Quand l'utiliser : pour une question « et si on fermait... ».
+Consigne : une seule rue par appel.
+Limite : trafic synthétique ; donne une tendance, pas une prévision.
+Erreur renvoyée : « Rue inconnue. Noms proches : ... Demander à l'utilisateur. »
+```
+
+Nous comparerions trois versions : nom et paramètres seuls ; avec but et consignes ; avec garde-fou en plus. Attention à la taille du test : avec 20 tâches, une seule réussite de plus vaut 5 points. Un effet de 3 points, comme celui du garde-fou de SWE-agent, y serait invisible.
+
 [^qu]: C. Qu et al., *Tool Learning with Large Language Models: A Survey*, Frontiers of Computer Science, 2025, [arXiv:2405.17935](https://arxiv.org/abs/2405.17935). Article de revue. [Fiche](../../bibliographie/revue-apprentissage-outils.md).
 [^wang]: L. Wang et al., *A Survey on Large Language Model based Autonomous Agents*, Frontiers of Computer Science, 2024, [arXiv:2308.11432](https://arxiv.org/abs/2308.11432). Article de revue. [Fiche](../../bibliographie/revue-agents-llm.md).
 [^jain]: N. Jain et al., *On Mitigating Code LLM Hallucinations with API Documentation*, ICSE 2025 (volet *Software Engineering in Practice*), [arXiv:2407.09726](https://arxiv.org/abs/2407.09726). Auteurs en partie liés à Amazon, dont les API font partie du test. [Fiche](../../bibliographie/cloudapibench.md).
 [^pysklo]: H. M. Pysklo, A. Zhuravel et P. D. Watson, *Agent-Diff: Benchmarking LLM Agents on Enterprise API Tasks via Code Execution with State-Diff-Based Evaluation*, 2026, [arXiv:2602.11224](https://arxiv.org/abs/2602.11224). Prépublication (version 3). [Fiche](../../bibliographie/agent-diff.md).
+[^yang]: J. Yang et al., *SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering*, NeurIPS 2024, [arXiv:2405.15793](https://arxiv.org/abs/2405.15793). [Fiche](../../bibliographie/swe-agent.md).
+[^ye]: C. Ye et al., *SUMO-MCP: Leveraging the Model Context Protocol for Autonomous Traffic Simulation and Optimization*, 2025, [arXiv:2506.03548](https://arxiv.org/abs/2506.03548). Prépublication. [Fiche](../../bibliographie/sumo-mcp.md).
+[^hasan]: M. M. Hasan et al., *Model Context Protocol (MCP) Tool Descriptions Are Smelly! Towards Improving AI Agent Efficiency with Augmented MCP Tool Descriptions*, 2026, [arXiv:2602.14878](https://arxiv.org/abs/2602.14878). Prépublication (version 3). [Fiche](../../bibliographie/descriptions-outils-mcp.md).
