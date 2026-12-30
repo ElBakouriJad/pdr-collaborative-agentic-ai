@@ -17,11 +17,17 @@ Une fiche de lecture par source (article, documentation, dépôt de code). Le mo
 | Ovadia et al., ajustement ou recherche (EMNLP 2024) | Article | À compléter | [Fiche](ajustement-ou-recherche.md) |
 | Chen et al., documentation d'API et RAG (2025) | Prépublication | À compléter | [Fiche](documentation-api-rag.md) |
 | Ibrahim et al., du RAG à LoRA (2025) | Prépublication | À compléter | [Fiche](rag-vers-lora.md) |
+| Yao et al., *ReAct* (ICLR 2023) | Article | À compléter | [Fiche](react.md) |
+| Huang et al., auto-correction (ICLR 2024) | Article | À compléter | [Fiche](auto-correction.md) |
+| Karmakar et Chatterjee, *AgentFloor* (2026) | Prépublication | À compléter | [Fiche](agentfloor.md) |
+| Wang et Brorsson, petits modèles en agents (ACL 2026) | Article | À compléter | [Fiche](petits-modeles-agents.md) |
+| Jeong et al., *AgentSUMO* (2025) | Prépublication | À compléter | [Fiche](agentsumo.md) |
+| LangGraph, smolagents, OpenAI Agents SDK | Documentation | À compléter | [Fiche](outils-boucle-agent.md) |
 
 Sources déjà citées dans la fiche du sujet, à lire en priorité : MCP (Model Context Protocol), A2A (Agent2Agent), DDS (Data Distribution Service).
 
 ## Méthode de recherche (partie « Spécialiser »)
 
-- **Recherche** : premier passage le 27 décembre 2026 avec un moteur de recherche web, puis lecture sur arXiv. Google Scholar, ACM et IEEE restent à interroger. Autre passage le 29 décembre pour la section 3 (*RAG versus fine-tuning*, *API documentation retrieval*, *LoRA agent*).
+- **Recherche** : premier passage le 27 décembre 2026 avec un moteur de recherche web, puis lecture sur arXiv. Google Scholar, ACM et IEEE restent à interroger. Autre passage le 29 décembre pour la section 3 (*RAG versus fine-tuning*, *API documentation retrieval*, *LoRA agent*), puis le 30 décembre pour la section 4 (*small language models agents tool use*, *self-correction*, documentations officielles).
 - **Mots-clés** : *tool learning survey*, *API hallucination documentation*, *function calling benchmark*, *LLM agents enterprise API*, *LLM-based autonomous agents survey*.
 - **Critères** : article évalué par les pairs, documentation officielle ou dépôt reconnu ; au moins une source de 2025-2026 ; chiffres vérifiables dans le texte. Prépublications et liens avec un vendeur sont signalés.

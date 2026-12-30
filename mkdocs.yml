@@ -35,6 +35,12 @@ nav:
       - Ajustement ou recherche: bibliographie/ajustement-ou-recherche.md
       - Documentation d'API et RAG: bibliographie/documentation-api-rag.md
       - Du RAG à LoRA: bibliographie/rag-vers-lora.md
+      - ReAct: bibliographie/react.md
+      - Auto-correction: bibliographie/auto-correction.md
+      - AgentFloor: bibliographie/agentfloor.md
+      - Petits modèles en agents: bibliographie/petits-modeles-agents.md
+      - AgentSUMO: bibliographie/agentsumo.md
+      - Outils pour la boucle d'agent: bibliographie/outils-boucle-agent.md
   - Proposition d'action: proposition-action.md
   - Planning: planning.md
 

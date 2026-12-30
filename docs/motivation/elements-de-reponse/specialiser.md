@@ -7,7 +7,7 @@ Cette page traite la première moitié de la question ; l'évaluation aura sa pr
 !!! info "Exemple fil rouge : Maire de Lille"
     Notre projet est un agent à qui l'on demande, par exemple, « et si on fermait cette rue aux voitures ? ». Il lance une simulation avec **SUMO**, un simulateur de trafic libre, compare la situation avant et après, puis explique le résultat. Les outils cités sur cette page sont ceux que nous imaginons : ils ne sont pas encore développés. Les définitions de travail et les choix pour le prototype sont des propositions, à valider en groupe.
 
-La réponse avance en quatre temps : pourquoi spécialiser (section 1), spécialiser sans réentraîner (section 2), puis par les connaissances ou l'entraînement (section 3), et enfin choisir la boucle de l'agent et le modèle. Une comparaison finale servira à recommander une voie pour le semestre 2.
+La réponse avance en quatre temps : pourquoi spécialiser (section 1), spécialiser sans réentraîner (section 2), puis par les connaissances ou l'entraînement (section 3), et enfin choisir la boucle de l'agent et le modèle (section 4). Une comparaison finale servira à recommander une voie pour le semestre 2.
 
 ## 1. Cadre : pourquoi un LLM généraliste ne suffit pas
 
@@ -205,6 +205,85 @@ Nous écartons l'entraînement au semestre 2 : Gorilla utilise 16 450 exemples, 
 
 L'étude de Chen et al. donne enfin une règle pour nos tests : **aucune question ne doit reprendre un exemple de la fiche**, sinon on mesure la copie et non la compétence.
 
+## 4. Choisir la boucle de l'agent et le modèle
+
+### Réponse courte
+
+Nous défendons une **boucle courte, corrigée par le simulateur et non par le modèle lui-même**. Pour le modèle, la taille ne suffit pas à choisir : avec un seul outil bien conçu, un modèle ouvert de taille moyenne est un candidat sérieux, à comparer à un grand modèle sur nos propres tâches.
+
+### La boucle : ce qui aide, ce qui n'aide pas
+
+**ReAct**[^yao] fait alterner trois temps : le modèle raisonne par écrit, agit avec un outil, puis observe le résultat. Huang et al.[^huang] testent autre chose : demander au modèle de relire sa réponse sans information nouvelle.
+
+| Test | Comparaison | Résultat |
+|---|---|---|
+| ReAct, maison simulée | Agir seulement → raisonner et agir | 45 → **71 %** (meilleur de six essais) |
+| ReAct, achats en ligne | Agir seulement → raisonner et agir | 30 → **40 %** |
+| ReAct, questions sur Wikipédia | Raisonner seulement → raisonner et agir | **29** → 27 % |
+| Huang et al., calcul, GPT-4 | Réponse directe → deux relectures | **95,5** → 89,0 % |
+| Huang et al., calcul, GPT-4 | Réponse directe → correction arrêtée dès que la réponse est juste | 95,5 → **97,5 %** |
+
+La boucle n'est donc pas bonne en soi. **Elle aide quand l'environnement apprend quelque chose au modèle.** Dans les échecs examinés par Yao et al., ReAct n'invente pas de faits (0 %, contre 56 % sans outil), mais il raisonne plus souvent mal (47 % contre 16 %), parfois en répétant la même action.
+
+Notre essai de la section 2 montre la limite : la fausse conclusion ne produisait aucune erreur, seulement des avertissements masqués. Si l'outil se tait, ni la boucle ni une relecture ne peuvent la corriger.
+
+### Petit ou grand modèle ?
+
+AgentFloor[^karmakar] compare 16 modèles ouverts et GPT-5 sur des tâches de difficulté croissante. Extrait, en pourcentage de réussite :
+
+| Tâche | Ministral 8B | Mistral Small 24B | Gemma 4 26B | GPT-5 |
+|---|---|---|---|---|
+| Un seul outil | 84 | 93 | 96 | 98 |
+| Deux outils enchaînés | 84 | 16 | 72 | 82 |
+| Suite à choisir selon le résultat | 56 | 8 | 59 | 51 |
+| Plusieurs sources à recouper | 16 | 12 | 32 | 42 |
+
+- **L'écart dépend de la tâche.** Il est faible avec un seul outil. L'action unique de la section 2 place Maire de Lille près de ce cas : simplifier l'outil permet d'envisager un modèle plus modeste.
+- **La taille ne prédit pas tout.** Mistral Small, trois fois plus gros que Ministral, s'effondre dès qu'il faut enchaîner deux outils.
+- **Une nuance.** Sur 27 petits modèles et des tâches de finance, Wang et Brorsson[^brorsson] voient la qualité monter avec des outils, mais la part de réponses exploitables tomber de 99,7 à 79,9 %.
+
+Pour comparer les coûts, AgentFloor rapporte le prix d'un essai à la proportion \(p\) de tâches réussies :
+
+$$
+C_{\text{réussite}} = \frac{C_{\text{essai}}}{p}
+$$
+
+Gemma 4 revient à 0,0022 $ par réussite sur une machine locale, contre 0,033 $ pour GPT-5. Mais 500 essais avec GPT-5 coûteraient environ 10 $ (notre estimation, si nos essais ressemblent aux leurs). À notre échelle, **le prix pèsera donc peu** ; la mémoire de nos ordinateurs, davantage.
+
+### Quel outil logiciel pour la boucle ?
+
+Les documentations de LangGraph[^langgraph] et de smolagents[^smolagents] s'accordent : si le chemin est connu d'avance, un programme classique suffit. Ce conseil a du poids, car il vient d'éditeurs d'outils pour agents. Nous avons testé un cas critique : que se passe-t-il quand l'outil échoue toujours ? Un faux modèle, qui répète le même appel, remplace ici le LLM (script `src/essai_boucle.py` pour smolagents).
+
+| Outil logiciel | Limite par défaut | Une fois la limite atteinte | Message d'erreur transmis au modèle |
+|---|---|---|---|
+| smolagents 1.26.2 | 20 étapes | **Demande quand même une réponse** | Oui, en entier |
+| OpenAI Agents SDK[^openai] 0.30.0 | 10 tours | S'arrête avec une erreur | Non, message vague |
+| LangChain[^langgraph] 1.7.1 | 9 999 étapes | S'arrête avec une erreur (documentation) | Non testé |
+
+Le premier cas est dangereux pour nous : sans aucune simulation réussie, l'agent peut raconter un résultat inventé.
+
+### Limites
+
+- **Sources anciennes ou fragiles.** ReAct utilise un modèle de 2022, Huang et al. des modèles de 2023. AgentFloor est une prépublication, avec cinq tâches par niveau et des outils fictifs.
+- **Pas de preuve pour départager les outils logiciels.** Nous n'avons trouvé aucune étude qui les compare. Notre essai décrit leur comportement, pas leur qualité.
+- **Un travail proche ne tranche pas.** AgentSUMO[^jeong] fait confirmer son plan à l'utilisateur avant de simuler, mais ne mesure pas l'effet de cette étape.
+
+### Conséquence pour le prototype
+
+| Étape | Qui décide | Garde-fou proposé |
+|---|---|---|
+| 1. Identifier la rue | LLM | Si le nom est ambigu, demander à l'utilisateur |
+| 2. Simuler avant et après | Programme | Mêmes trajets, avertissements renvoyés |
+| 3. Corriger l'appel en cas d'erreur | LLM | Deux nouveaux essais au plus |
+| 4. Expliquer | LLM | Aucune explication sans simulation réussie |
+| 5. Contrôler les nombres du texte | Programme | Chaque nombre, écarts compris, doit figurer dans le résultat de l'outil ; sinon, une réécriture |
+
+L'étape 5 remplace la relecture par un contrôle extérieur. Elle ne suffit pas : un texte peut citer les bons nombres et en tirer une mauvaise conclusion.
+
+Nous proposons **smolagents**, avec son agent qui appelle les outils sans exécuter de code (`ToolCallingAgent`) : il transmet les erreurs et accepte des modèles locaux ou distants. Son défaut se corrige en deux lignes : fixer `max_steps` et refuser toute réponse dont l'état est `max_steps_error`. C'est un choix pratique, pas un résultat démontré.
+
+Pour ne changer qu'une chose à la fois, on règle d'abord l'interface avec un seul modèle (versions 0 à 4). On compare ensuite un modèle ouvert et un grand modèle distant sur la meilleure version.
+
 [^qu]: C. Qu et al., *Tool Learning with Large Language Models: A Survey*, Frontiers of Computer Science, 2025, [arXiv:2405.17935](https://arxiv.org/abs/2405.17935). Article de revue. [Fiche](../../bibliographie/revue-apprentissage-outils.md).
 [^wang]: L. Wang et al., *A Survey on Large Language Model based Autonomous Agents*, Frontiers of Computer Science, 2024, [arXiv:2308.11432](https://arxiv.org/abs/2308.11432). Article de revue. [Fiche](../../bibliographie/revue-agents-llm.md).
 [^jain]: N. Jain et al., *On Mitigating Code LLM Hallucinations with API Documentation*, ICSE 2025 (volet *Software Engineering in Practice*), [arXiv:2407.09726](https://arxiv.org/abs/2407.09726). Auteurs en partie liés à Amazon, dont les API font partie du test. [Fiche](../../bibliographie/cloudapibench.md).
@@ -218,3 +297,11 @@ L'étude de Chen et al. donne enfin une règle pour nos tests : **aucune questio
 [^patil]: S. G. Patil et al., *Gorilla: Large Language Model Connected with Massive APIs*, NeurIPS 2024, [arXiv:2305.15334](https://arxiv.org/abs/2305.15334). [Fiche](../../bibliographie/gorilla.md).
 [^ibrahim]: H. Ibrahim, N. Rozanov et M. Rei, *Fine-tuning with RAG for Improving LLM Learning of New Skills*, 2025, [arXiv:2510.01375](https://arxiv.org/abs/2510.01375). Prépublication soumise à ICLR 2026. [Fiche](../../bibliographie/rag-vers-lora.md).
 [^chen]: J. Chen et al., *When LLMs Meet API Documentation: Can Retrieval Augmentation Aid Code Generation Just as It Helps Developers?*, 2025, [arXiv:2503.15231](https://arxiv.org/abs/2503.15231). Prépublication. [Fiche](../../bibliographie/documentation-api-rag.md).
+[^yao]: S. Yao et al., *ReAct: Synergizing Reasoning and Acting in Language Models*, ICLR 2023, [arXiv:2210.03629](https://arxiv.org/abs/2210.03629). [Fiche](../../bibliographie/react.md).
+[^huang]: J. Huang et al., *Large Language Models Cannot Self-Correct Reasoning Yet*, ICLR 2024, [arXiv:2310.01798](https://arxiv.org/abs/2310.01798). Auteurs en partie de Google DeepMind. [Fiche](../../bibliographie/auto-correction.md).
+[^karmakar]: R. Karmakar et J. Chatterjee, *AgentFloor: How Far Up the tool use Ladder Can Small Open-Weight Models Go?*, 2026, [arXiv:2605.00334](https://arxiv.org/abs/2605.00334). Prépublication. [Fiche](../../bibliographie/agentfloor.md).
+[^brorsson]: X. Wang et M. Brorsson, *Rethinking Scale: Deployment Trade-offs of Small Language Models under Agent Paradigms*, ACL 2026 (volet industriel), [arXiv:2604.19299](https://arxiv.org/abs/2604.19299). [Fiche](../../bibliographie/petits-modeles-agents.md).
+[^jeong]: M. Jeong, J. Chang et Y. Yoon, *AgentSUMO: An Agentic Framework for Interactive Simulation Scenario Generation in SUMO via Large Language Models*, 2025, [arXiv:2511.06804](https://arxiv.org/abs/2511.06804). Prépublication. [Fiche](../../bibliographie/agentsumo.md).
+[^langgraph]: LangChain, *Workflows and agents*, documentation de LangGraph, consultée le 30 décembre 2026, [docs.langchain.com](https://docs.langchain.com/oss/python/langgraph/workflows-agents). Éditeur de l'outil. [Fiche](../../bibliographie/outils-boucle-agent.md).
+[^smolagents]: Hugging Face, *What are agents?*, documentation de smolagents, consultée le 30 décembre 2026, [huggingface.co](https://huggingface.co/docs/smolagents/conceptual_guides/intro_agents). Éditeur de l'outil. [Fiche](../../bibliographie/outils-boucle-agent.md).
+[^openai]: OpenAI, *Running agents*, documentation de l'Agents SDK, consultée le 30 décembre 2026, [openai.github.io](https://openai.github.io/openai-agents-python/running_agents/). Éditeur de l'outil. [Fiche](../../bibliographie/outils-boucle-agent.md).
