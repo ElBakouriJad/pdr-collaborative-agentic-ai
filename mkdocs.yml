@@ -29,6 +29,12 @@ nav:
       - SWE-agent: bibliographie/swe-agent.md
       - Descriptions d'outils MCP: bibliographie/descriptions-outils-mcp.md
       - SUMO-MCP: bibliographie/sumo-mcp.md
+      - RAG: bibliographie/rag.md
+      - LoRA: bibliographie/lora.md
+      - Gorilla: bibliographie/gorilla.md
+      - Ajustement ou recherche: bibliographie/ajustement-ou-recherche.md
+      - Documentation d'API et RAG: bibliographie/documentation-api-rag.md
+      - Du RAG à LoRA: bibliographie/rag-vers-lora.md
   - Proposition d'action: proposition-action.md
   - Planning: planning.md
 

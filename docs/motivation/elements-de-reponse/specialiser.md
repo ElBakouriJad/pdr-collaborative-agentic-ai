@@ -7,7 +7,7 @@ Cette page traite la première moitié de la question ; l'évaluation aura sa pr
 !!! info "Exemple fil rouge : Maire de Lille"
     Notre projet est un agent à qui l'on demande, par exemple, « et si on fermait cette rue aux voitures ? ». Il lance une simulation avec **SUMO**, un simulateur de trafic libre, compare la situation avant et après, puis explique le résultat. Les outils cités sur cette page sont ceux que nous imaginons : ils ne sont pas encore développés. Les définitions de travail et les choix pour le prototype sont des propositions, à valider en groupe.
 
-La réponse avance en quatre temps : pourquoi spécialiser (section 1), spécialiser sans réentraîner (section 2), puis par les connaissances ou l'entraînement, et enfin choisir la boucle de l'agent et le modèle. Une comparaison finale servira à recommander une voie pour le semestre 2.
+La réponse avance en quatre temps : pourquoi spécialiser (section 1), spécialiser sans réentraîner (section 2), puis par les connaissances ou l'entraînement (section 3), et enfin choisir la boucle de l'agent et le modèle. Une comparaison finale servira à recommander une voie pour le semestre 2.
 
 ## 1. Cadre : pourquoi un LLM généraliste ne suffit pas
 
@@ -141,6 +141,70 @@ Pour mesurer chaque apport, quatre versions seraient comparées :
 
 Attention à la taille du test : avec 20 tâches, une seule réussite de plus vaut 5 points. Un effet de 3 points, comme celui du garde-fou de SWE-agent, y serait invisible.
 
+## 3. Spécialiser par les connaissances ou par l'entraînement
+
+### Réponse courte
+
+Quand l'interface est soignée, il reste deux leviers : donner de la documentation au moment de la question, ou modifier le modèle. Nous défendons un ordre : **la documentation d'abord, entière si elle est courte, cherchée si elle est longue ; l'entraînement en dernier**. Une page se corrige tout de suite, alors qu'un entraînement demande des centaines d'exemples que nous n'avons pas.
+
+### Deux leviers
+
+**Le RAG** (*retrieval-augmented generation*, génération augmentée par la recherche)[^lewis] cherche les passages utiles dans une base de textes, puis les ajoute à la question. Changer la base suffit à mettre à jour les réponses, sans toucher au modèle.
+
+**L'ajustement** (*fine-tuning*) poursuit l'entraînement du modèle sur des exemples du service. **LoRA**[^hu] en réduit le coût : les poids d'origine \(W\) sont gelés et l'on apprend seulement une petite correction.
+
+$$
+W' = W + BA
+$$
+
+\(W\) a \(d\) lignes et \(k\) colonnes, \(B\) est de taille \(d \times r\) et \(A\) de taille \(r \times k\). On apprend donc \(r(d+k)\) nombres au lieu de \(d \times k\). Par exemple, avec \(d = k = 4096\) et \(r = 8\), cela fait 256 fois moins de nombres (notre calcul).
+
+### Trois études, pas de gagnant unique
+
+| Étude | Ce qui est testé | Sans aide | Avec des textes fournis | Avec entraînement |
+|---|---|---|---|---|
+| Ovadia et al.[^ovadia], Mistral 7B | Connaître des faits récents | 48 % | **88 %** | 59 % |
+| Gorilla[^patil], TensorFlow Hub | Écrire le bon appel d'API | 42 % (GPT-3.5) | 54 % avec un moteur de recherche simple, **95 %** si la bonne page est garantie (GPT-3.5) | 84 % (LLaMA-7B ajusté) |
+| Ibrahim et al.[^ibrahim], Qwen 14B | Enchaîner des actions dans une maison simulée | 80 % | 82 % (conseils tirés d'échecs) | **91 %** (LoRA, à partir des conseils) |
+| Ibrahim et al.[^ibrahim], Qwen 14B | Acheter le bon produit sur un site fictif | 39 % | 44 % | 44 % |
+
+Ces résultats se contredisent moins qu'il n'y paraît.
+
+- **S'il manque une information, il faut la fournir.** C'est le résultat le plus net des trois études.
+- **S'il manque un savoir-faire, l'entraînement peut aider, sans garantie.** Il gagne dans la maison simulée, mais n'apporte rien de plus que les conseils sur le site d'achats.
+- **Le point faible du RAG est la recherche.** Avec la bonne page, GPT-3.5 sans ajustement (95 %) égale Gorilla (94 %) : l'avance de l'entraînement semble venir surtout des erreurs du moteur. La bonne page ne garantit pourtant rien, car GPT-4 n'atteint que 56 % dans les mêmes conditions.
+
+### Que mettre dans la documentation ?
+
+Chen et al.[^chen] fournissent à des LLM la documentation de bibliothèques Python peu connues. Le taux de réussite augmente de 83 à 220 % en valeur relative. Mais **le document fourni contient la solution de l'exercice**, un choix assumé pour mesurer un maximum. Les auteurs refont donc le test avec un exemple différent de l'exercice (une seule bibliothèque, notre moyenne sur leurs quatre modèles principaux) :
+
+| Sans documentation | Documentation complète | Documentation sans les exemples |
+|---|---|---|
+| 46 % | 74 % | **81 %** |
+
+Les modèles recopient souvent l'exemple au lieu de l'adapter. Cela rejoint la section 2 : les exemples sont secondaires, et un exemple mal choisi nuit. Le seul modèle de raisonnement testé fait exception (85 % avec exemples, 83 % sans).
+
+### Limites
+
+- **Modèles anciens.** GPT-3.5, LLaMA et Mistral 7B datent de 2023 au plus tard. Le classement peut changer avec un modèle récent.
+- **Tests favorables à une méthode.** Ovadia et al. tirent leurs questions des textes fournis, ce qui avantage le RAG. Gorilla ne dit pas que les API testées sont nouvelles : le modèle ajusté les a sans doute déjà vues.
+- **Une source fragile.** Ibrahim et al. ne font qu'une exécution par test. Pour leur petit modèle sur le site d'achats, une moyenne ne correspond pas au détail publié (22,5 % annoncés, 35 % recalculés) ; nous ne l'utilisons pas.
+- **Rien sur notre question centrale.** Aucune étude ne porte sur un simulateur, ni ne vérifie que l'explication finale est fidèle aux chiffres.
+
+### Conséquence pour le prototype
+
+| Situation | Choix |
+|---|---|
+| La documentation tient dans la consigne | La donner entière : aucun risque de mauvaise page, et tout donner ne pénalisait presque pas Agent-Diff[^pysklo] |
+| Elle est trop longue ou change souvent | RAG, en mesurant d'abord si la bonne page est trouvée |
+| L'agent a l'information, mais répète la même erreur de comportement | LoRA, avec un modèle ouvert et des centaines d'essais réussis |
+
+Avec un seul outil, Maire de Lille est dans le premier cas. Nous proposons une **version 4**, à la suite de celles de la section 2 : une fiche d'une page, donnée entière, qui explique chaque indicateur, ce que signifie un trajet écarté et ce que l'on ne peut pas conclure. Le RAG deviendrait utile si l'agent devait répondre sur tout SUMO.
+
+Nous écartons l'entraînement au semestre 2 : Gorilla utilise 16 450 exemples, Ibrahim et al. 1 200 essais par environnement et une carte graphique de 80 Go. C'est hors de portée en 40 h.
+
+L'étude de Chen et al. donne enfin une règle pour nos tests : **aucune question ne doit reprendre un exemple de la fiche**, sinon on mesure la copie et non la compétence.
+
 [^qu]: C. Qu et al., *Tool Learning with Large Language Models: A Survey*, Frontiers of Computer Science, 2025, [arXiv:2405.17935](https://arxiv.org/abs/2405.17935). Article de revue. [Fiche](../../bibliographie/revue-apprentissage-outils.md).
 [^wang]: L. Wang et al., *A Survey on Large Language Model based Autonomous Agents*, Frontiers of Computer Science, 2024, [arXiv:2308.11432](https://arxiv.org/abs/2308.11432). Article de revue. [Fiche](../../bibliographie/revue-agents-llm.md).
 [^jain]: N. Jain et al., *On Mitigating Code LLM Hallucinations with API Documentation*, ICSE 2025 (volet *Software Engineering in Practice*), [arXiv:2407.09726](https://arxiv.org/abs/2407.09726). Auteurs en partie liés à Amazon, dont les API font partie du test. [Fiche](../../bibliographie/cloudapibench.md).
@@ -148,3 +212,9 @@ Attention à la taille du test : avec 20 tâches, une seule réussite de plus va
 [^yang]: J. Yang et al., *SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering*, NeurIPS 2024, [arXiv:2405.15793](https://arxiv.org/abs/2405.15793). [Fiche](../../bibliographie/swe-agent.md).
 [^ye]: C. Ye et al., *SUMO-MCP: Leveraging the Model Context Protocol for Autonomous Traffic Simulation and Optimization*, 2025, [arXiv:2506.03548](https://arxiv.org/abs/2506.03548). Prépublication. [Fiche](../../bibliographie/sumo-mcp.md).
 [^hasan]: M. M. Hasan et al., *Model Context Protocol (MCP) Tool Descriptions Are Smelly! Towards Improving AI Agent Efficiency with Augmented MCP Tool Descriptions*, 2026, [arXiv:2602.14878](https://arxiv.org/abs/2602.14878). Prépublication (version 3). [Fiche](../../bibliographie/descriptions-outils-mcp.md).
+[^lewis]: P. Lewis et al., *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks*, NeurIPS 2020, [arXiv:2005.11401](https://arxiv.org/abs/2005.11401). [Fiche](../../bibliographie/rag.md).
+[^hu]: E. J. Hu et al., *LoRA: Low-Rank Adaptation of Large Language Models*, ICLR 2022, [arXiv:2106.09685](https://arxiv.org/abs/2106.09685). Auteurs de Microsoft. [Fiche](../../bibliographie/lora.md).
+[^ovadia]: O. Ovadia et al., *Fine-Tuning or Retrieval? Comparing Knowledge Injection in LLMs*, EMNLP 2024, [arXiv:2312.05934](https://arxiv.org/abs/2312.05934). Auteurs de Microsoft. [Fiche](../../bibliographie/ajustement-ou-recherche.md).
+[^patil]: S. G. Patil et al., *Gorilla: Large Language Model Connected with Massive APIs*, NeurIPS 2024, [arXiv:2305.15334](https://arxiv.org/abs/2305.15334). [Fiche](../../bibliographie/gorilla.md).
+[^ibrahim]: H. Ibrahim, N. Rozanov et M. Rei, *Fine-tuning with RAG for Improving LLM Learning of New Skills*, 2025, [arXiv:2510.01375](https://arxiv.org/abs/2510.01375). Prépublication soumise à ICLR 2026. [Fiche](../../bibliographie/rag-vers-lora.md).
+[^chen]: J. Chen et al., *When LLMs Meet API Documentation: Can Retrieval Augmentation Aid Code Generation Just as It Helps Developers?*, 2025, [arXiv:2503.15231](https://arxiv.org/abs/2503.15231). Prépublication. [Fiche](../../bibliographie/documentation-api-rag.md).

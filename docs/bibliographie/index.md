@@ -11,11 +11,17 @@ Une fiche de lecture par source (article, documentation, dépôt de code). Le mo
 | Yang et al., *SWE-agent* (NeurIPS 2024) | Article | À compléter | [Fiche](swe-agent.md) |
 | Hasan et al., descriptions d'outils MCP (2026) | Prépublication | À compléter | [Fiche](descriptions-outils-mcp.md) |
 | Ye et al., *SUMO-MCP* (2025) | Prépublication | À compléter | [Fiche](sumo-mcp.md) |
+| Lewis et al., *RAG* (NeurIPS 2020) | Article | À compléter | [Fiche](rag.md) |
+| Hu et al., *LoRA* (ICLR 2022) | Article | À compléter | [Fiche](lora.md) |
+| Patil et al., *Gorilla* (NeurIPS 2024) | Article | À compléter | [Fiche](gorilla.md) |
+| Ovadia et al., ajustement ou recherche (EMNLP 2024) | Article | À compléter | [Fiche](ajustement-ou-recherche.md) |
+| Chen et al., documentation d'API et RAG (2025) | Prépublication | À compléter | [Fiche](documentation-api-rag.md) |
+| Ibrahim et al., du RAG à LoRA (2025) | Prépublication | À compléter | [Fiche](rag-vers-lora.md) |
 
 Sources déjà citées dans la fiche du sujet, à lire en priorité : MCP (Model Context Protocol), A2A (Agent2Agent), DDS (Data Distribution Service).
 
 ## Méthode de recherche (partie « Spécialiser »)
 
-- **Recherche** : premier passage le 27 décembre 2026 avec un moteur de recherche web, puis lecture sur arXiv. Google Scholar, ACM et IEEE restent à interroger.
+- **Recherche** : premier passage le 27 décembre 2026 avec un moteur de recherche web, puis lecture sur arXiv. Google Scholar, ACM et IEEE restent à interroger. Autre passage le 29 décembre pour la section 3 (*RAG versus fine-tuning*, *API documentation retrieval*, *LoRA agent*).
 - **Mots-clés** : *tool learning survey*, *API hallucination documentation*, *function calling benchmark*, *LLM agents enterprise API*, *LLM-based autonomous agents survey*.
 - **Critères** : article évalué par les pairs, documentation officielle ou dépôt reconnu ; au moins une source de 2025-2026 ; chiffres vérifiables dans le texte. Prépublications et liens avec un vendeur sont signalés.
