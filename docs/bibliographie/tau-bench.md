@@ -7,7 +7,7 @@
 - Année : 2024 (prépublication), ICLR 2025
 - Lien : [arXiv:2406.12045](https://arxiv.org/abs/2406.12045)
 - Type : article de conférence, évalué par les pairs ; auteurs d'une entreprise qui vend des agents
-- Lu par : Jad (lecture en cours)
+- Lu par : Jad
 
 ## Résumé en quelques lignes
 

@@ -7,7 +7,7 @@
 - Année : 2025 (Frontiers of Computer Science), prépublication en 2024
 - Lien : [arXiv:2405.17935](https://arxiv.org/abs/2405.17935), [DOI](https://doi.org/10.1007/s11704-024-40678-2)
 - Type : article de revue ; une partie des auteurs travaille chez Baidu
-- Lu par : Jad (lecture en cours)
+- Lu par : Jad
 
 ## Résumé en quelques lignes
 

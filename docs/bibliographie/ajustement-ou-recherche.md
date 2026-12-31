@@ -7,7 +7,7 @@
 - Année : 2024 (EMNLP 2024)
 - Lien : [arXiv:2312.05934](https://arxiv.org/abs/2312.05934), version 3 ; [ACL Anthology](https://aclanthology.org/2024.emnlp-main.15)
 - Type : article de conférence, évalué par les pairs ; auteurs de Microsoft
-- Lu par : Jad (lecture en cours)
+- Lu par : Jad
 
 ## Résumé en quelques lignes
 

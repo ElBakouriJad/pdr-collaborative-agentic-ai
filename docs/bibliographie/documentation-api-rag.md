@@ -7,7 +7,7 @@
 - Année : 2025
 - Lien : [arXiv:2503.15231](https://arxiv.org/abs/2503.15231), version 1
 - Type : prépublication (aucune évaluation par les pairs trouvée)
-- Lu par : Jad (lecture en cours)
+- Lu par : Jad
 
 ## Résumé en quelques lignes
 

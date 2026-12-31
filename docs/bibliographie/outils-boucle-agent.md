@@ -7,7 +7,7 @@
 - OpenAI Agents SDK : [Running agents](https://openai.github.io/openai-agents-python/running_agents/), [Models](https://openai.github.io/openai-agents-python/models/)
 - Consultées le 30 décembre 2026
 - Type : documentation officielle, écrite par les éditeurs des outils
-- Lu par : Jad (lecture en cours)
+- Lu par : Jad
 
 ## Résumé en quelques lignes
 

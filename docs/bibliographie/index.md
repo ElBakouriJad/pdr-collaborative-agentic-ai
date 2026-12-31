@@ -19,49 +19,49 @@ Une fiche de lecture par source (article, documentation, dépôt de code). Le mo
 
 | Source | Type | Lu par | Fiche |
 |---|---|---|---|
-| Jain et al., *CloudAPIBench* (ICSE 2025) | Article | Jad (en cours) | [Fiche](cloudapibench.md) |
-| Pysklo et al., *Agent-Diff* (2026) | Prépublication | Jad (en cours) | [Fiche](agent-diff.md) |
-| Wang et al., agents autonomes à base de LLM (2024) | Article de revue | Jad (en cours) | [Fiche](revue-agents-llm.md) |
-| Qu et al., apprentissage d'outils (2025) | Article de revue | Jad (en cours) | [Fiche](revue-apprentissage-outils.md) |
+| Jain et al., *CloudAPIBench* (ICSE 2025) | Article | Jad | [Fiche](cloudapibench.md) |
+| Pysklo et al., *Agent-Diff* (2026) | Prépublication | Jad | [Fiche](agent-diff.md) |
+| Wang et al., agents autonomes à base de LLM (2024) | Article de revue | Jad | [Fiche](revue-agents-llm.md) |
+| Qu et al., apprentissage d'outils (2025) | Article de revue | Jad | [Fiche](revue-apprentissage-outils.md) |
 
 ## Spécialiser : instructions et outils
 
 | Source | Type | Lu par | Fiche |
 |---|---|---|---|
 | Yang et al., *SWE-agent* (NeurIPS 2024) | Article | Jad | [Fiche](swe-agent.md) |
-| Hasan et al., descriptions d'outils MCP (2026) | Prépublication | Jad (en cours) | [Fiche](descriptions-outils-mcp.md) |
+| Hasan et al., descriptions d'outils MCP (2026) | Prépublication | Jad | [Fiche](descriptions-outils-mcp.md) |
 | Ye et al., *SUMO-MCP* (2025) | Prépublication | Jad | [Fiche](sumo-mcp.md) |
 
 ## Spécialiser : documentation ou entraînement
 
 | Source | Type | Lu par | Fiche |
 |---|---|---|---|
-| Lewis et al., *RAG* (NeurIPS 2020) | Article | Jad (en cours) | [Fiche](rag.md) |
-| Hu et al., *LoRA* (ICLR 2022) | Article | Jad (en cours) | [Fiche](lora.md) |
-| Patil et al., *Gorilla* (NeurIPS 2024) | Article | Jad (en cours) | [Fiche](gorilla.md) |
-| Ovadia et al., ajustement ou recherche (EMNLP 2024) | Article | Jad (en cours) | [Fiche](ajustement-ou-recherche.md) |
-| Chen et al., documentation d'API et RAG (2025) | Prépublication | Jad (en cours) | [Fiche](documentation-api-rag.md) |
-| Ibrahim et al., du RAG à LoRA (2025) | Prépublication | Jad (en cours) | [Fiche](rag-vers-lora.md) |
+| Lewis et al., *RAG* (NeurIPS 2020) | Article | Jad | [Fiche](rag.md) |
+| Hu et al., *LoRA* (ICLR 2022) | Article | Jad | [Fiche](lora.md) |
+| Patil et al., *Gorilla* (NeurIPS 2024) | Article | Jad | [Fiche](gorilla.md) |
+| Ovadia et al., ajustement ou recherche (EMNLP 2024) | Article | Jad | [Fiche](ajustement-ou-recherche.md) |
+| Chen et al., documentation d'API et RAG (2025) | Prépublication | Jad | [Fiche](documentation-api-rag.md) |
+| Ibrahim et al., du RAG à LoRA (2025) | Prépublication | Jad | [Fiche](rag-vers-lora.md) |
 
 ## Spécialiser : boucle et modèle
 
 | Source | Type | Lu par | Fiche |
 |---|---|---|---|
-| Yao et al., *ReAct* (ICLR 2023) | Article | Jad (en cours) | [Fiche](react.md) |
-| Huang et al., auto-correction (ICLR 2024) | Article | Jad (en cours) | [Fiche](auto-correction.md) |
-| Karmakar et Chatterjee, *AgentFloor* (2026) | Prépublication | Jad (en cours) | [Fiche](agentfloor.md) |
-| Wang et Brorsson, petits modèles en agents (ACL 2026) | Article | Jad (en cours) | [Fiche](petits-modeles-agents.md) |
+| Yao et al., *ReAct* (ICLR 2023) | Article | Jad | [Fiche](react.md) |
+| Huang et al., auto-correction (ICLR 2024) | Article | Jad | [Fiche](auto-correction.md) |
+| Karmakar et Chatterjee, *AgentFloor* (2026) | Prépublication | Jad | [Fiche](agentfloor.md) |
+| Wang et Brorsson, petits modèles en agents (ACL 2026) | Article | Jad | [Fiche](petits-modeles-agents.md) |
 | Jeong et al., *AgentSUMO* (2025) | Prépublication | Jad | [Fiche](agentsumo.md) |
-| LangGraph, smolagents, OpenAI Agents SDK | Documentation | Jad (en cours) | [Fiche](outils-boucle-agent.md) |
+| LangGraph, smolagents, OpenAI Agents SDK | Documentation | Jad | [Fiche](outils-boucle-agent.md) |
 
 ## Évaluer
 
 | Source | Type | Lu par | Fiche |
 |---|---|---|---|
-| Yao et al., *τ-bench* (ICLR 2025) | Article | Jad (en cours) | [Fiche](tau-bench.md) |
-| Rabanser et al., fiabilité des agents (ICML 2026) | Article | Jad (en cours) | [Fiche](fiabilite-agents.md) |
-| Zheng et al., LLM juge (NeurIPS 2023) | Article | Jad (en cours) | [Fiche](llm-juge.md) |
-| Sethi et al., invention après un échec d'outil (2026) | Prépublication | Jad (en cours) | [Fiche](invention-apres-echec.md) |
+| Yao et al., *τ-bench* (ICLR 2025) | Article | Jad | [Fiche](tau-bench.md) |
+| Rabanser et al., fiabilité des agents (ICML 2026) | Article | Jad | [Fiche](fiabilite-agents.md) |
+| Zheng et al., LLM juge (NeurIPS 2023) | Article | Jad | [Fiche](llm-juge.md) |
+| Sethi et al., invention après un échec d'outil (2026) | Prépublication | Jad | [Fiche](invention-apres-echec.md) |
 
 ## À lire
 

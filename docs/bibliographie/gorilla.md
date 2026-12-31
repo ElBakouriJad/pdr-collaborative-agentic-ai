@@ -7,7 +7,7 @@
 - Année : 2023 (prépublication), NeurIPS 2024
 - Lien : [arXiv:2305.15334](https://arxiv.org/abs/2305.15334)
 - Type : article de conférence, évalué par les pairs
-- Lu par : Jad (lecture en cours)
+- Lu par : Jad
 
 ## Résumé en quelques lignes
 

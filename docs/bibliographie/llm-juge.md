@@ -7,7 +7,7 @@
 - Année : 2023 (NeurIPS 2023, volet *Datasets and Benchmarks*)
 - Lien : [arXiv:2306.05685](https://arxiv.org/abs/2306.05685), version 4
 - Type : article de conférence, évalué par les pairs
-- Lu par : Jad (lecture en cours)
+- Lu par : Jad
 
 ## Résumé en quelques lignes
 

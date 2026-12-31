@@ -12,9 +12,11 @@ Le projet se déroule en deux phases :
 1. **Étude bibliographique (semestre 1)** : état de l'art théorique, outils et implémentations existants, proposition d'action et planning.
 2. **Expérimentation (semestre 2)** : preuve de concept sur une des solutions identifiées comme intéressantes, rapport et soutenance.
 
-## Notre projet : Maire de Lille
+## Notre projet : un agent qui simule le trafic
 
-Un agent à qui l'on demande, par exemple, « et si on fermait cette rue aux voitures ? ». Il lance une simulation avec **SUMO**, un simulateur de trafic libre, compare la situation avant et après, puis explique le résultat. L'agent sera développé au semestre 2.
+Nom de travail : **« Maire de Lille »**, car l'utilisateur joue le rôle d'un maire qui teste une décision avant de la prendre. C'est un projet étudiant, sans lien avec la mairie.
+
+C'est un agent à qui l'on demande, par exemple, « et si on fermait cette rue aux voitures ? ». Il lance une simulation avec **SUMO**, un simulateur de trafic libre, compare la situation avant et après, puis explique le résultat. L'agent sera développé au semestre 2.
 
 ## Par où commencer
 
