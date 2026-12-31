@@ -27,7 +27,7 @@ Sur 36 échecs de GPT-4o examinés à la main (section 5.2), environ 55 % vienne
 - Les auteurs précisent que leur critère est nécessaire, pas suffisant : un agent peut oublier de demander une confirmation et être compté juste.
 - L'information est cherchée comme un simple morceau de texte. Le bon nombre placé dans une phrase fausse passerait (notre remarque).
 - L'utilisateur simulé fait aussi des erreurs. Rabanser et al. ([fiche](fiabilite-agents.md)) n'ont gardé que 26 des 50 tâches aériennes, à cause d'erreurs de correction.
-- Coût non négligeable : environ 0,38 $ par tâche pour l'agent et 0,23 $ pour l'utilisateur simulé.
+- Coût non négligeable : environ 0,38 dollar par tâche pour l'agent et 0,23 dollar pour l'utilisateur simulé.
 - Lecture par extraits : sections 3 à 6, tableaux 1 et 2.
 
 ## Lien avec les questions de recherche

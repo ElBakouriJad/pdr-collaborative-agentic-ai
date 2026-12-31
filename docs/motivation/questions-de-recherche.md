@@ -2,8 +2,9 @@
 
 Les questions que la bibliographie doit éclairer.
 
-!!! warning "Propositions de départ, à valider par le groupe et l'encadrant"
-    Elles s'appuient sur l'intitulé du sujet et sur la fiche du PDR. Elles n'ont pas encore été discutées avec l'encadrant.
+> **Propositions de départ, à valider par le groupe et l'encadrant**
+>
+> Elles s'appuient sur l'intitulé du sujet et sur la fiche du PDR. Elles n'ont pas encore été discutées avec l'encadrant.
 
 1. Quelles approches existent pour exposer un logiciel, une librairie, une commande ou une web-app à un LLM ?
 2. Quels protocoles (par exemple MCP ou A2A, cités dans la fiche du sujet) permettent d'interfacer une solution existante avec des agents, et que couvre chacun ?

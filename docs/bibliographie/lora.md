@@ -11,13 +11,13 @@
 
 ## Résumé en quelques lignes
 
-Réentraîner tous les poids d'un grand modèle coûte très cher. LoRA gèle les poids d'origine \(W\) et apprend une correction formée de deux petites matrices (équation 3) :
+Réentraîner tous les poids d'un grand modèle coûte très cher. LoRA gèle les poids d'origine $W$ et apprend une correction formée de deux petites matrices (équation 3) :
 
 $$
 h = Wx + BAx
 $$
 
-où \(x\) est l'entrée d'une couche, \(h\) sa sortie, \(B\) une matrice \(d \times r\) et \(A\) une matrice \(r \times k\), avec \(r\) très petit.
+où $x$ est l'entrée d'une couche, $h$ sa sortie, $B$ une matrice $d \times r$ et $A$ une matrice $r \times k$, avec $r$ très petit.
 
 Résultats sur GPT-3 (tableau 4) :
 

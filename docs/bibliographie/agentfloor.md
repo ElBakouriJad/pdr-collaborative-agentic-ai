@@ -24,7 +24,7 @@ Taux de réussite, en pourcentage (extrait du tableau 2) :
 | D : plusieurs sources à recouper | 16 | 12 | 32 | 42 |
 | E : longue planification | 16 | 0 | 0 | 10 |
 
-Coût par tâche réussie : 0,0022 $ pour Gemma 4 sur une machine locale, 0,011 $ sur une carte graphique louée, 0,033 $ pour GPT-5 (tableau 4).
+Coût par tâche réussie : 0,0022 dollar pour Gemma 4 sur une machine locale, 0,011 dollar sur une carte graphique louée, 0,033 dollar pour GPT-5 (tableau 4).
 
 ## Ce que j'en retiens pour le sujet
 
@@ -37,13 +37,13 @@ Coût par tâche réussie : 0,0022 $ pour Gemma 4 sur une machine locale, 0,011 
 - Cinq tâches par niveau : les intervalles sont larges. Pour GPT-5 au niveau C, il va de 36 à 67 %.
 - Outils fictifs et réponses toujours identiques : rien n'est dit d'un vrai service.
 - Un seul grand modèle, GPT-5.
-- Le coût local suppose une machine à 0,50 $ de l'heure, valeur choisie par les auteurs.
+- Le coût local suppose une machine à 0,50 dollar de l'heure, valeur choisie par les auteurs.
 - Une partie de la notation est confiée à un autre LLM (gpt-5-nano).
 - Lecture par extraits : résumé, sections 3, 4 et 7, tableaux 1, 2 et 4.
 
 ## Notre estimation du coût
 
-Le coût moyen d'un essai se déduit du coût par réussite et du taux global de GPT-5 (environ 60 %) : \(0{,}033 \times 0{,}6 \approx 0{,}02\) $. Pour cinq versions, 20 tâches et cinq répétitions, soit 500 essais, cela donne environ 10 $. C'est un ordre de grandeur : nos essais n'auront pas la même longueur.
+Le coût moyen d'un essai se déduit du coût par réussite et du taux global de GPT-5 (environ 60 %) : $0{,}033 \times 0{,}6 \approx 0{,}02$ dollar. Pour cinq versions, 20 tâches et cinq répétitions, soit 500 essais, cela donne environ 10 dollars. C'est un ordre de grandeur : nos essais n'auront pas la même longueur.
 
 ## Lien avec les questions de recherche
 

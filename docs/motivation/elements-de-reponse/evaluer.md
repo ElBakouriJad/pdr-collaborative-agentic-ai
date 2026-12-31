@@ -12,13 +12,13 @@ Une réussite moyenne ne suffit pas. Nous défendons trois mesures lues ensemble
 
 ### Réussir une fois ne prouve pas grand-chose
 
-Dans τ-bench[^tau], un agent de service client est jugé sur l'état final de la base de données et sur les informations données au client. GPT-4o réussit 61 % des tâches de vente sur un essai, mais moins de 25 % huit fois de suite. Les auteurs mesurent cet écart avec **pass^k**, la probabilité de réussir une tâche \(k\) fois sur \(k\) :
+Dans τ-bench[^tau], un agent de service client est jugé sur l'état final de la base de données et sur les informations données au client. GPT-4o réussit 61 % des tâches de vente sur un essai, mais moins de 25 % huit fois de suite. Les auteurs mesurent cet écart avec **pass^k**, la probabilité de réussir une tâche $k$ fois sur $k$ :
 
 $$
 \text{pass}^k = \frac{1}{T} \sum_{t=1}^{T} \frac{\binom{c_t}{k}}{\binom{n}{k}}
 $$
 
-Chaque tâche \(t\) est jouée \(n\) fois et réussie \(c_t\) fois ; \(T\) est le nombre de tâches. Avec cinq essais et \(k = 5\), la formule devient très simple : c'est **la part des questions réussies cinq fois sur cinq**. L'effet est sévère : un agent qui réussit chaque essai avec 80 % de chances n'y arrive cinq fois de suite que dans un tiers des cas (\(0{,}8^5 \approx 0{,}33\)).
+Chaque tâche $t$ est jouée $n$ fois et réussie $c_t$ fois ; $T$ est le nombre de tâches. Avec cinq essais et $k = 5$, la formule devient très simple : c'est **la part des questions réussies cinq fois sur cinq**. L'effet est sévère : un agent qui réussit chaque essai avec 80 % de chances n'y arrive cinq fois de suite que dans un tiers des cas ($0{,}8^5 \approx 0{,}33$).
 
 Rabanser et al.[^rabanser] confirment le problème sur 15 modèles : en deux ans, la réussite progresse nettement, la fiabilité beaucoup moins. Leur mesure de régularité diffère pourtant sur un point important. Elle donne la note maximale à une question toujours réussie, mais aussi à une question toujours ratée. **Pass^k répond à « peut-on compter dessus ? », la leur à « est-ce prévisible ? ».** Pour convaincre un utilisateur, la première compte davantage ; pour corriger l'agent, la seconde aide à trouver les erreurs systématiques.
 

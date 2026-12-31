@@ -2,7 +2,7 @@
 
 Ce que nous proposons de réaliser au semestre 2 : une preuve de concept sur l'une des solutions identifiées comme intéressantes dans la bibliographie.
 
-!!! info "À compléter après la synthèse bibliographique"
+> **À compléter après la synthèse bibliographique**
 
 ## Solution retenue
 

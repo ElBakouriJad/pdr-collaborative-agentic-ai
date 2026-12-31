@@ -12,6 +12,23 @@ Le projet se déroule en deux phases :
 1. **Étude bibliographique (semestre 1)** : état de l'art théorique, outils et implémentations existants, proposition d'action et planning.
 2. **Expérimentation (semestre 2)** : preuve de concept sur une des solutions identifiées comme intéressantes, rapport et soutenance.
 
+## Notre projet : Maire de Lille
+
+Un agent à qui l'on demande, par exemple, « et si on fermait cette rue aux voitures ? ». Il lance une simulation avec **SUMO**, un simulateur de trafic libre, compare la situation avant et après, puis explique le résultat. L'agent sera développé au semestre 2.
+
+## Par où commencer
+
+| Partie | Question | Responsable | À lire | État |
+|---|---|---|---|---|
+| **Connecter** | Comment relier un service à un LLM ? | Antonin Ferreaux | [Fiche MCP](docs/bibliographie/MCP.md) | Fiches en cours, analyse à venir |
+| **Spécialiser** | Comment rendre un LLM compétent sur un service précis ? | Jad El Bakouri | [Spécialiser un agent](docs/motivation/elements-de-reponse/specialiser.md) | Synthèse critique à venir |
+| **Évaluer** | Comment prouver que l'agent est compétent et fidèle ? | Jad El Bakouri | [Évaluer un agent](docs/motivation/elements-de-reponse/evaluer.md) | Benchmarks à venir |
+| **Communiquer** | Comment l'agent échange-t-il avec des utilisateurs ou d'autres agents ? | Lamia Mahmoudi | [A2A](docs/bibliographie/a2a.md), [sécurité d'A2A](docs/bibliographie/a2a-securite.md) | Fiches en cours, analyse à venir |
+
+Les autres pages : [questions de recherche](docs/motivation/questions-de-recherche.md), [bibliographie complète](docs/bibliographie/index.md), [premiers essais de code](src/README.md), [proposition d'action](docs/proposition-action.md) et [planning](docs/planning.md) (ces deux dernières restent à compléter).
+
+**Page d'analyse** : compare plusieurs sources pour répondre à une question. **Fiche de lecture** : résume et critique une source.
+
 ## Équipe
 
 - Lamia Mahmoudi
@@ -30,7 +47,7 @@ Le projet se déroule en deux phases :
 ├── mkdocs.yml         # configuration du site
 ├── requirements.txt   # dépendances pour construire le site
 ├── docs/              # contenu du site (synthèse bibliographique), en Markdown
-├── src/               # code développé (semestre 2)
+├── src/               # premiers essais, puis code du semestre 2
 ├── notebooks/         # expérimentations (semestre 2)
 └── data/              # données (semestre 2)
 ```
@@ -69,4 +86,3 @@ mkdocs build    # génère le site statique dans site/
 
 - **Vendredi 8 janvier 2027** : rendu de la synthèse bibliographique, de la proposition d'action et du planning.
 - 18 janvier 2027 : retour des évaluations.
-- 

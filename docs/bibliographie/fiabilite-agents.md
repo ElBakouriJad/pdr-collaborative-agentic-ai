@@ -19,7 +19,7 @@ $$
 C = \frac{1}{T} \sum_{t=1}^{T} (2\hat{p}_t - 1)^2
 $$
 
-où \(T\) est le nombre de tâches et \(\hat{p}_t\) la part d'essais réussis pour la tâche \(t\).
+où $T$ est le nombre de tâches et $\hat{p}_t$ la part d'essais réussis pour la tâche $t$.
 
 ## Ce que j'en retiens pour le sujet
 

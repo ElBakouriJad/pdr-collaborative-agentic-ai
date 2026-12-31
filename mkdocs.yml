@@ -1,6 +1,6 @@
 site_name: PDR Collaborative Agentic AI (sous-projet 2)
 site_description: Synthèse bibliographique, PDR 2026-2027, IMT Nord Europe, parcours RAISE
-# repo_url: https://github.com/<compte>/<depot>   # à décommenter une fois le dépôt créé
+repo_url: https://github.com/ElBakouriJad/pdr-collaborative-agentic-ai
 
 theme:
   name: material
@@ -17,35 +17,44 @@ nav:
       - Questions de recherche: motivation/questions-de-recherche.md
       - Éléments de réponse:
           - motivation/elements-de-reponse/index.md
-          - Élément 1 (à nommer): motivation/elements-de-reponse/element-1.md
           - Spécialiser un agent: motivation/elements-de-reponse/specialiser.md
           - Évaluer un agent: motivation/elements-de-reponse/evaluer.md
   - Bibliographie:
       - bibliographie/index.md
+      - "Connecter":
+          - MCP: bibliographie/MCP.md
+      - "Communiquer":
+          - A2A: bibliographie/a2a.md
+          - Sécurité d'A2A: bibliographie/a2a-securite.md
+      - "Spécialiser : pourquoi":
+          - CloudAPIBench: bibliographie/cloudapibench.md
+          - Agent-Diff: bibliographie/agent-diff.md
+          - Revue sur les agents LLM: bibliographie/revue-agents-llm.md
+          - Revue sur l'apprentissage d'outils: bibliographie/revue-apprentissage-outils.md
+      - "Spécialiser : instructions et outils":
+          - SWE-agent: bibliographie/swe-agent.md
+          - Descriptions d'outils MCP: bibliographie/descriptions-outils-mcp.md
+          - SUMO-MCP: bibliographie/sumo-mcp.md
+      - "Spécialiser : documentation ou entraînement":
+          - RAG: bibliographie/rag.md
+          - LoRA: bibliographie/lora.md
+          - Gorilla: bibliographie/gorilla.md
+          - Ajustement ou recherche: bibliographie/ajustement-ou-recherche.md
+          - Documentation d'API et RAG: bibliographie/documentation-api-rag.md
+          - Du RAG à LoRA: bibliographie/rag-vers-lora.md
+      - "Spécialiser : boucle et modèle":
+          - ReAct: bibliographie/react.md
+          - Auto-correction: bibliographie/auto-correction.md
+          - AgentFloor: bibliographie/agentfloor.md
+          - Petits modèles en agents: bibliographie/petits-modeles-agents.md
+          - AgentSUMO: bibliographie/agentsumo.md
+          - Outils pour la boucle d'agent: bibliographie/outils-boucle-agent.md
+      - "Évaluer":
+          - τ-bench: bibliographie/tau-bench.md
+          - Fiabilité des agents: bibliographie/fiabilite-agents.md
+          - LLM juge: bibliographie/llm-juge.md
+          - Invention après un échec: bibliographie/invention-apres-echec.md
       - Modèle de fiche de lecture: bibliographie/fiche-modele.md
-      - Agent-Diff: bibliographie/agent-diff.md
-      - CloudAPIBench: bibliographie/cloudapibench.md
-      - Revue sur les agents LLM: bibliographie/revue-agents-llm.md
-      - Revue sur l'apprentissage d'outils: bibliographie/revue-apprentissage-outils.md
-      - SWE-agent: bibliographie/swe-agent.md
-      - Descriptions d'outils MCP: bibliographie/descriptions-outils-mcp.md
-      - SUMO-MCP: bibliographie/sumo-mcp.md
-      - RAG: bibliographie/rag.md
-      - LoRA: bibliographie/lora.md
-      - Gorilla: bibliographie/gorilla.md
-      - Ajustement ou recherche: bibliographie/ajustement-ou-recherche.md
-      - Documentation d'API et RAG: bibliographie/documentation-api-rag.md
-      - Du RAG à LoRA: bibliographie/rag-vers-lora.md
-      - ReAct: bibliographie/react.md
-      - Auto-correction: bibliographie/auto-correction.md
-      - AgentFloor: bibliographie/agentfloor.md
-      - Petits modèles en agents: bibliographie/petits-modeles-agents.md
-      - AgentSUMO: bibliographie/agentsumo.md
-      - Outils pour la boucle d'agent: bibliographie/outils-boucle-agent.md
-      - τ-bench: bibliographie/tau-bench.md
-      - Fiabilité des agents: bibliographie/fiabilite-agents.md
-      - LLM juge: bibliographie/llm-juge.md
-      - Invention après un échec: bibliographie/invention-apres-echec.md
   - Proposition d'action: proposition-action.md
   - Planning: planning.md
 

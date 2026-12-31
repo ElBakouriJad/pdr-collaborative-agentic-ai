@@ -4,8 +4,9 @@
 
 Cette page traite la première moitié de la question ; la seconde est traitée dans [Évaluer un agent spécialisé](evaluer.md). La connexion technique (API, MCP) et le dialogue avec les utilisateurs ou d'autres agents relèvent des deux autres parties du groupe.
 
-!!! info "Exemple fil rouge : Maire de Lille"
-    Notre projet est un agent à qui l'on demande, par exemple, « et si on fermait cette rue aux voitures ? ». Il lance une simulation avec **SUMO**, un simulateur de trafic libre, compare la situation avant et après, puis explique le résultat. Les outils cités sur cette page sont ceux que nous imaginons : ils ne sont pas encore développés. Les définitions de travail et les choix pour le prototype sont des propositions, à valider en groupe.
+> **Exemple fil rouge : Maire de Lille**
+>
+> Notre projet est un agent à qui l'on demande, par exemple, « et si on fermait cette rue aux voitures ? ». Il lance une simulation avec **SUMO**, un simulateur de trafic libre, compare la situation avant et après, puis explique le résultat. Les outils cités sur cette page sont ceux que nous imaginons : ils ne sont pas encore développés. Les définitions de travail et les choix pour le prototype sont des propositions, à valider en groupe.
 
 La réponse avance en quatre temps : pourquoi spécialiser (section 1), spécialiser sans réentraîner (section 2), puis par les connaissances ou l'entraînement (section 3), et enfin choisir la boucle de l'agent et le modèle (section 4). Une comparaison finale servira à recommander une voie pour le semestre 2.
 
@@ -61,7 +62,7 @@ $$
 \Delta = R_{\text{avec l'apport}} - R_{\text{sans l'apport}}
 $$
 
-où \(R\) est le pourcentage de tâches réussies sur la même liste de tâches. Si \(\Delta\) est trop faible pour être distingué du hasard, on retire l'apport.
+où $R$ est le pourcentage de tâches réussies sur la même liste de tâches. Si $\Delta$ est trop faible pour être distingué du hasard, on retire l'apport.
 
 Le premier apport à tester est la spécification des fonctions (noms et paramètres), parce qu'elle coûte peu. Dans CloudAPIBench, elle fait presque aussi bien que la documentation complète (87 % contre 89 % d'appels valides) avec treize fois moins de texte. Ce résultat porte sur un petit modèle, StarCoder2-3B, et suppose que la bonne page est toujours trouvée. La section 2 montre qu'il ne suffit pas dès que l'on juge la tâche entière.
 
@@ -151,13 +152,13 @@ Quand l'interface est soignée, il reste deux leviers : donner de la documentati
 
 **Le RAG** (*retrieval-augmented generation*, génération augmentée par la recherche)[^lewis] cherche les passages utiles dans une base de textes, puis les ajoute à la question. Changer la base suffit à mettre à jour les réponses, sans toucher au modèle.
 
-**L'ajustement** (*fine-tuning*) poursuit l'entraînement du modèle sur des exemples du service. **LoRA**[^hu] en réduit le coût : les poids d'origine \(W\) sont gelés et l'on apprend seulement une petite correction.
+**L'ajustement** (*fine-tuning*) poursuit l'entraînement du modèle sur des exemples du service. **LoRA**[^hu] en réduit le coût : les poids d'origine $W$ sont gelés et l'on apprend seulement une petite correction.
 
 $$
 W' = W + BA
 $$
 
-\(W\) a \(d\) lignes et \(k\) colonnes, \(B\) est de taille \(d \times r\) et \(A\) de taille \(r \times k\). On apprend donc \(r(d+k)\) nombres au lieu de \(d \times k\). Par exemple, avec \(d = k = 4096\) et \(r = 8\), cela fait 256 fois moins de nombres (notre calcul).
+$W$ a $d$ lignes et $k$ colonnes, $B$ est de taille $d \times r$ et $A$ de taille $r \times k$. On apprend donc $r(d+k)$ nombres au lieu de $d \times k$. Par exemple, avec $d = k = 4096$ et $r = 8$, cela fait 256 fois moins de nombres (notre calcul).
 
 ### Trois études, pas de gagnant unique
 
@@ -242,13 +243,13 @@ AgentFloor[^karmakar] compare 16 modèles ouverts et GPT-5 sur des tâches de di
 - **La taille ne prédit pas tout.** Mistral Small, trois fois plus gros que Ministral, s'effondre dès qu'il faut enchaîner deux outils.
 - **Une nuance.** Sur 27 petits modèles et des tâches de finance, Wang et Brorsson[^brorsson] voient la qualité monter avec des outils, mais la part de réponses exploitables tomber de 99,7 à 79,9 %.
 
-Pour comparer les coûts, AgentFloor rapporte le prix d'un essai à la proportion \(p\) de tâches réussies :
+Pour comparer les coûts, AgentFloor rapporte le prix d'un essai à la proportion $p$ de tâches réussies :
 
 $$
 C_{\text{réussite}} = \frac{C_{\text{essai}}}{p}
 $$
 
-Gemma 4 revient à 0,0022 $ par réussite sur une machine locale, contre 0,033 $ pour GPT-5. Mais 500 essais avec GPT-5 coûteraient environ 10 $ (notre estimation, si nos essais ressemblent aux leurs). À notre échelle, **le prix pèsera donc peu** ; la mémoire de nos ordinateurs, davantage.
+Gemma 4 revient à 0,0022 dollar par réussite sur une machine locale, contre 0,033 dollar pour GPT-5. Mais 500 essais avec GPT-5 coûteraient environ 10 dollars (notre estimation, si nos essais ressemblent aux leurs). À notre échelle, **le prix pèsera donc peu** ; la mémoire de nos ordinateurs, davantage.
 
 ### Quel outil logiciel pour la boucle ?
 

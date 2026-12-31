@@ -18,10 +18,11 @@ Formulation reprise du mail de G. Lozenguez du 14 octobre 2026 : si l'on fournit
 
 ## Problématique
 
-!!! warning "Proposition de départ, à valider avec l'encadrant"
-    Comment encapsuler un logiciel, une librairie, une commande ou une web-app pour lui permettre d'être interfacé avec des LLM, ou d'interagir en texte directement avec des utilisateurs ou entre agents, via des protocoles dédiés ?
-
-    Cette formulation vient de l'intitulé du sujet transmis par l'encadrant. À reformuler avec nos mots une fois la bibliographie avancée.
+> **Proposition de départ, à valider avec l'encadrant**
+>
+> Comment encapsuler un logiciel, une librairie, une commande ou une web-app pour lui permettre d'être interfacé avec des LLM, ou d'interagir en texte directement avec des utilisateurs ou entre agents, via des protocoles dédiés ?
+>
+> Cette formulation vient de l'intitulé du sujet transmis par l'encadrant. À reformuler avec nos mots une fois la bibliographie avancée.
 
 ## Ce que ce site contient
 
