@@ -7,7 +7,7 @@
 - Année : 2025
 - Lien : [arXiv:2504.16902](https://arxiv.org/abs/2504.16902), version 2
 - Type : prépublication ; un auteur travaille chez Google et un autre chez Amazon
-- Lu par : Lamia
+- Responsable : Lamia
 
 ## Résumé en quelques lignes
 

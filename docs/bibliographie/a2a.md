@@ -7,7 +7,7 @@
 - Année : 2026 (version 1.0 annoncée le 12 mars 2026)
 - Lien : [What is A2A?](https://github.com/a2aproject/A2A/blob/main/docs/topics/what-is-a2a.md), [Core Concepts](https://github.com/a2aproject/A2A/blob/main/docs/topics/key-concepts.md), [A2A and MCP](https://github.com/a2aproject/A2A/blob/main/docs/topics/a2a-and-mcp.md), [Agent Discovery](https://github.com/a2aproject/A2A/blob/main/docs/topics/agent-discovery.md), [Life of a Task](https://github.com/a2aproject/A2A/blob/main/docs/topics/life-of-a-task.md), [Enterprise-Ready](https://github.com/a2aproject/A2A/blob/main/docs/topics/enterprise-ready.md), [annonce de la version 1.0](https://github.com/a2aproject/A2A/blob/main/docs/blog/posts/announcing-1.0.md)
 - Type : documentation
-- Lu par : Lamia
+- Responsable : Lamia
 
 ## Résumé en quelques lignes
 

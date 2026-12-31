@@ -7,7 +7,7 @@
 - Année : 2025
 - Lien : https://arxiv.org/abs/2503.23278
 - Type : article
-- Lu par : Antonin Ferreaux
+- Responsable : Antonin Ferreaux
 
 ## Référence 2
 
@@ -16,7 +16,7 @@
 - Année : 2026
 - Lien : https://s-rsa.com/index.php/agi/article/download/18910/12473
 - Type : article
-- Lu par : Antonin Ferreaux
+- Responsable : Antonin Ferreaux
 
 ## Résumé en quelques lignes
 
