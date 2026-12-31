@@ -7,7 +7,7 @@
 - Année : 2021, présenté à ICLR 2022
 - Lien : [arXiv:2106.09685](https://arxiv.org/abs/2106.09685), version 2
 - Type : article de conférence, évalué par les pairs ; auteurs de Microsoft
-- Lu par : Jad
+- Responsable : Jad
 
 ## Résumé en quelques lignes
 

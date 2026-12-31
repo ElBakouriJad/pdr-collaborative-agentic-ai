@@ -7,7 +7,7 @@
 - Année : 2024 (Frontiers of Computer Science, vol. 18, article 186345), prépublication en 2023
 - Lien : [arXiv:2308.11432](https://arxiv.org/abs/2308.11432), [DOI](https://doi.org/10.1007/s11704-024-40231-1)
 - Type : article de revue
-- Lu par : Jad
+- Responsable : Jad
 
 ## Résumé en quelques lignes
 

@@ -7,7 +7,7 @@
 - Année : 2026
 - Lien : [arXiv:2605.00334](https://arxiv.org/abs/2605.00334), version 1
 - Type : prépublication (aucune évaluation par les pairs trouvée)
-- Lu par : Jad
+- Responsable : Jad
 
 ## Résumé en quelques lignes
 

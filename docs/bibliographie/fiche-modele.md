@@ -9,7 +9,7 @@ Copier ce fichier pour chaque source lue, puis l'ajouter dans `nav` de `mkdocs.y
 - Année :
 - Lien :
 - Type : article, documentation, dépôt de code, autre
-- Lu par :
+- Responsable :
 
 ## Résumé en quelques lignes
 

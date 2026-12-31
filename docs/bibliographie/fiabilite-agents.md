@@ -7,7 +7,7 @@
 - Année : 2026 (ICML 2026)
 - Lien : [arXiv:2602.16666](https://arxiv.org/abs/2602.16666), [actes de la conférence](https://proceedings.mlr.press/v306/rabanser26a.html)
 - Type : article de conférence, évalué par les pairs
-- Lu par : Jad
+- Responsable : Jad
 
 ## Résumé en quelques lignes
 

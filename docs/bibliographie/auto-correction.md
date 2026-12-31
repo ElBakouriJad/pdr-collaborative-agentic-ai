@@ -7,7 +7,7 @@
 - Année : 2023 (prépublication), ICLR 2024
 - Lien : [arXiv:2310.01798](https://arxiv.org/abs/2310.01798), version 2
 - Type : article de conférence, évalué par les pairs
-- Lu par : Jad
+- Responsable : Jad
 
 ## Résumé en quelques lignes
 

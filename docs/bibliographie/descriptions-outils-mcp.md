@@ -7,7 +7,7 @@
 - Année : 2026
 - Lien : [arXiv:2602.14878](https://arxiv.org/abs/2602.14878), version 3 du 31 mai 2026
 - Type : prépublication (aucune évaluation par les pairs trouvée)
-- Lu par : Jad
+- Responsable : Jad
 
 ## Résumé en quelques lignes
 

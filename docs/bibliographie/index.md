@@ -4,20 +4,20 @@ Une fiche de lecture par source (article, documentation, dépôt de code). Le mo
 
 ## Connecter
 
-| Source | Type | Lu par | Fiche |
+| Source | Type | Responsable | Fiche |
 |---|---|---|---|
 | Hou et al., panorama et sécurité de MCP (2025) ; Maloyan et Namiot, failles de MCP (2026) | Articles | Antonin | [Fiche](MCP.md) |
 
 ## Communiquer
 
-| Source | Type | Lu par | Fiche |
+| Source | Type | Responsable | Fiche |
 |---|---|---|---|
 | Communauté A2A, documentation officielle, version 1.0 (2026) | Documentation | Lamia | [Fiche](a2a.md) |
 | Habler et al., sécurité d'A2A (2025) | Prépublication | Lamia | [Fiche](a2a-securite.md) |
 
 ## Spécialiser : pourquoi
 
-| Source | Type | Lu par | Fiche |
+| Source | Type | Responsable | Fiche |
 |---|---|---|---|
 | Jain et al., *CloudAPIBench* (ICSE 2025) | Article | Jad | [Fiche](cloudapibench.md) |
 | Pysklo et al., *Agent-Diff* (2026) | Prépublication | Jad | [Fiche](agent-diff.md) |
@@ -26,7 +26,7 @@ Une fiche de lecture par source (article, documentation, dépôt de code). Le mo
 
 ## Spécialiser : instructions et outils
 
-| Source | Type | Lu par | Fiche |
+| Source | Type | Responsable | Fiche |
 |---|---|---|---|
 | Yang et al., *SWE-agent* (NeurIPS 2024) | Article | Jad | [Fiche](swe-agent.md) |
 | Hasan et al., descriptions d'outils MCP (2026) | Prépublication | Jad | [Fiche](descriptions-outils-mcp.md) |
@@ -34,7 +34,7 @@ Une fiche de lecture par source (article, documentation, dépôt de code). Le mo
 
 ## Spécialiser : documentation ou entraînement
 
-| Source | Type | Lu par | Fiche |
+| Source | Type | Responsable | Fiche |
 |---|---|---|---|
 | Lewis et al., *RAG* (NeurIPS 2020) | Article | Jad | [Fiche](rag.md) |
 | Hu et al., *LoRA* (ICLR 2022) | Article | Jad | [Fiche](lora.md) |
@@ -45,7 +45,7 @@ Une fiche de lecture par source (article, documentation, dépôt de code). Le mo
 
 ## Spécialiser : boucle et modèle
 
-| Source | Type | Lu par | Fiche |
+| Source | Type | Responsable | Fiche |
 |---|---|---|---|
 | Yao et al., *ReAct* (ICLR 2023) | Article | Jad | [Fiche](react.md) |
 | Huang et al., auto-correction (ICLR 2024) | Article | Jad | [Fiche](auto-correction.md) |
@@ -56,7 +56,7 @@ Une fiche de lecture par source (article, documentation, dépôt de code). Le mo
 
 ## Évaluer
 
-| Source | Type | Lu par | Fiche |
+| Source | Type | Responsable | Fiche |
 |---|---|---|---|
 | Yao et al., *τ-bench* (ICLR 2025) | Article | Jad | [Fiche](tau-bench.md) |
 | Rabanser et al., fiabilité des agents (ICML 2026) | Article | Jad | [Fiche](fiabilite-agents.md) |

@@ -7,7 +7,7 @@
 - Année : 2024 (prépublication), présenté à ICSE 2025, volet *Software Engineering in Practice*
 - Lien : [arXiv:2407.09726](https://arxiv.org/abs/2407.09726)
 - Type : article de conférence ; auteurs en partie liés à Amazon Web Services
-- Lu par : Jad
+- Responsable : Jad
 
 ## Résumé en quelques lignes
 

@@ -7,7 +7,7 @@
 - Année : 2025
 - Lien : [arXiv:2510.01375](https://arxiv.org/abs/2510.01375), version 1
 - Type : prépublication, soumise à ICLR 2026 ; acceptation non vérifiée
-- Lu par : Jad
+- Responsable : Jad
 
 ## Résumé en quelques lignes
 
