@@ -15,6 +15,13 @@ Une fiche de lecture par source (article, documentation, dépôt de code). Le mo
 | Communauté A2A, documentation officielle, version 1.0 (2026) | Documentation | Lamia | [Fiche](a2a.md) |
 | Habler et al., sécurité d'A2A (2025) | Prépublication | Lamia | [Fiche](a2a-securite.md) |
 
+## Spécialiser : le simulateur
+
+| Source | Type | Responsable | Fiche |
+|---|---|---|---|
+| Diallo et al., comparaison de simulateurs de trafic (ICAART 2021) | Article | Jad | [Fiche](choix-simulateur.md) |
+| Alvarez Lopez et al., *SUMO* (ITSC 2018) | Article | Jad | [Fiche](sumo.md) |
+
 ## Spécialiser : pourquoi
 
 | Source | Type | Responsable | Fiche |
@@ -63,12 +70,10 @@ Une fiche de lecture par source (article, documentation, dépôt de code). Le mo
 | Zheng et al., LLM juge (NeurIPS 2023) | Article | Jad | [Fiche](llm-juge.md) |
 | Sethi et al., invention après un échec d'outil (2026) | Prépublication | Jad | [Fiche](invention-apres-echec.md) |
 
-## À lire
-
-Sources déjà citées dans la fiche du sujet, à lire en priorité : MCP (Model Context Protocol), A2A (Agent2Agent), DDS (Data Distribution Service).
-
 ## Méthode de recherche (parties « Spécialiser » et « Évaluer »)
 
-- **Recherche** : premier passage le 27 décembre 2026 avec un moteur de recherche web, puis lecture sur arXiv. Google Scholar, ACM et IEEE restent à interroger. Autre passage le 29 décembre pour la section 3 (*RAG versus fine-tuning*, *API documentation retrieval*, *LoRA agent*), puis le 30 décembre pour la section 4 (*small language models agents tool use*, *self-correction*, documentations officielles) et le 31 décembre pour l'évaluation (*agent reliability*, *LLM as a judge*, *faithfulness to tool output*).
-- **Mots-clés** : *tool learning survey*, *API hallucination documentation*, *function calling benchmark*, *LLM agents enterprise API*, *LLM-based autonomous agents survey*.
-- **Critères** : article évalué par les pairs, documentation officielle ou dépôt reconnu ; au moins une source de 2025-2026 ; chiffres vérifiables dans le texte. Prépublications et liens avec un vendeur sont signalés.
+La recherche s'est déroulée du 27 au 31 décembre 2026, avec un moteur de recherche web puis une lecture des articles, le plus souvent sur arXiv. Elle a suivi les parties de la page « Spécialiser » (choix du simulateur, interface, documentation ou entraînement, boucle et modèle), puis l'évaluation.
+
+- **Mots-clés** : *tool learning survey*, *API hallucination documentation*, *LLM agents enterprise API*, *RAG versus fine-tuning*, *small language models agents tool use*, *agent reliability*, *LLM as a judge*, *traffic simulators comparison*
+- **Critères** : article évalué par les pairs, documentation officielle ou dépôt reconnu, avec des chiffres vérifiables dans le texte ; les prépublications et les liens avec un vendeur sont signalés dans chaque fiche
+- **Limite** : Google Scholar, ACM et IEEE n'ont pas été interrogés de façon systématique, donc des travaux ont pu nous échapper
