@@ -7,7 +7,7 @@
 - Année : 2026 (ACL 2026, volet industriel)
 - Lien : [ACL Anthology](https://aclanthology.org/2026.acl-industry.123.pdf) ; [arXiv:2604.19299](https://arxiv.org/abs/2604.19299), version 1
 - Type : article de conférence, évalué par les pairs ; auteure employée par un opérateur télécom
-- Lu par : à compléter
+- Lu par : Jad (lecture en cours)
 
 ## Résumé en quelques lignes
 

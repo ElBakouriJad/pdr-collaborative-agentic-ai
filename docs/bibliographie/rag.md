@@ -7,7 +7,7 @@
 - Année : 2020 (NeurIPS 2020)
 - Lien : [arXiv:2005.11401](https://arxiv.org/abs/2005.11401), version 4
 - Type : article de conférence, évalué par les pairs
-- Lu par : à compléter
+- Lu par : Jad (lecture en cours)
 
 ## Résumé en quelques lignes
 
