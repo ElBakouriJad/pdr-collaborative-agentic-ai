@@ -19,6 +19,7 @@ nav:
           - motivation/elements-de-reponse/index.md
           - Élément 1 (à nommer): motivation/elements-de-reponse/element-1.md
           - Spécialiser un agent: motivation/elements-de-reponse/specialiser.md
+          - Évaluer un agent: motivation/elements-de-reponse/evaluer.md
   - Bibliographie:
       - bibliographie/index.md
       - Modèle de fiche de lecture: bibliographie/fiche-modele.md
@@ -41,6 +42,10 @@ nav:
       - Petits modèles en agents: bibliographie/petits-modeles-agents.md
       - AgentSUMO: bibliographie/agentsumo.md
       - Outils pour la boucle d'agent: bibliographie/outils-boucle-agent.md
+      - τ-bench: bibliographie/tau-bench.md
+      - Fiabilité des agents: bibliographie/fiabilite-agents.md
+      - LLM juge: bibliographie/llm-juge.md
+      - Invention après un échec: bibliographie/invention-apres-echec.md
   - Proposition d'action: proposition-action.md
   - Planning: planning.md
 

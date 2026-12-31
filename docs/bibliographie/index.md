@@ -23,11 +23,15 @@ Une fiche de lecture par source (article, documentation, dépôt de code). Le mo
 | Wang et Brorsson, petits modèles en agents (ACL 2026) | Article | À compléter | [Fiche](petits-modeles-agents.md) |
 | Jeong et al., *AgentSUMO* (2025) | Prépublication | Jad | [Fiche](agentsumo.md) |
 | LangGraph, smolagents, OpenAI Agents SDK | Documentation | À compléter | [Fiche](outils-boucle-agent.md) |
+| Yao et al., *τ-bench* (ICLR 2025) | Article | À compléter | [Fiche](tau-bench.md) |
+| Rabanser et al., fiabilité des agents (ICML 2026) | Article | À compléter | [Fiche](fiabilite-agents.md) |
+| Zheng et al., LLM juge (NeurIPS 2023) | Article | À compléter | [Fiche](llm-juge.md) |
+| Sethi et al., invention après un échec d'outil (2026) | Prépublication | À compléter | [Fiche](invention-apres-echec.md) |
 
 Sources déjà citées dans la fiche du sujet, à lire en priorité : MCP (Model Context Protocol), A2A (Agent2Agent), DDS (Data Distribution Service).
 
-## Méthode de recherche (partie « Spécialiser »)
+## Méthode de recherche (parties « Spécialiser » et « Évaluer »)
 
-- **Recherche** : premier passage le 27 décembre 2026 avec un moteur de recherche web, puis lecture sur arXiv. Google Scholar, ACM et IEEE restent à interroger. Autre passage le 29 décembre pour la section 3 (*RAG versus fine-tuning*, *API documentation retrieval*, *LoRA agent*), puis le 30 décembre pour la section 4 (*small language models agents tool use*, *self-correction*, documentations officielles).
+- **Recherche** : premier passage le 27 décembre 2026 avec un moteur de recherche web, puis lecture sur arXiv. Google Scholar, ACM et IEEE restent à interroger. Autre passage le 29 décembre pour la section 3 (*RAG versus fine-tuning*, *API documentation retrieval*, *LoRA agent*), puis le 30 décembre pour la section 4 (*small language models agents tool use*, *self-correction*, documentations officielles) et le 31 décembre pour l'évaluation (*agent reliability*, *LLM as a judge*, *faithfulness to tool output*).
 - **Mots-clés** : *tool learning survey*, *API hallucination documentation*, *function calling benchmark*, *LLM agents enterprise API*, *LLM-based autonomous agents survey*.
 - **Critères** : article évalué par les pairs, documentation officielle ou dépôt reconnu ; au moins une source de 2025-2026 ; chiffres vérifiables dans le texte. Prépublications et liens avec un vendeur sont signalés.

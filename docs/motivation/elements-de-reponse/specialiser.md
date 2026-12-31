@@ -2,7 +2,7 @@
 
 **Question traitée** : comment rendre un LLM compétent sur un service précis, et comment le prouver ?
 
-Cette page traite la première moitié de la question ; l'évaluation aura sa propre page. La connexion technique (API, MCP) et le dialogue avec les utilisateurs ou d'autres agents relèvent des deux autres parties du groupe.
+Cette page traite la première moitié de la question ; la seconde est traitée dans [Évaluer un agent spécialisé](evaluer.md). La connexion technique (API, MCP) et le dialogue avec les utilisateurs ou d'autres agents relèvent des deux autres parties du groupe.
 
 !!! info "Exemple fil rouge : Maire de Lille"
     Notre projet est un agent à qui l'on demande, par exemple, « et si on fermait cette rue aux voitures ? ». Il lance une simulation avec **SUMO**, un simulateur de trafic libre, compare la situation avant et après, puis explique le résultat. Les outils cités sur cette page sont ceux que nous imaginons : ils ne sont pas encore développés. Les définitions de travail et les choix pour le prototype sont des propositions, à valider en groupe.
