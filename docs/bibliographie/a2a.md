@@ -48,6 +48,7 @@ Une tâche terminée ne redémarre pas. Pour tester un autre horaire, le client 
 Notre prototype n'a qu'un seul agent : A2A n'y serait utile que si un autre agent devait un jour l'appeler. On peut quand même reprendre certaines de ses idées. 
 
 Propositions :
+
 | Élément | Choix proposé | Pourquoi |
 |---|---|---|
 | *Agent Card* | Garder l'idée | Elle oblige à dire clairement ce que l'agent sait faire, même à un utilisateur |
