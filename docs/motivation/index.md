@@ -8,9 +8,9 @@ La fiche du PDR décrit l'IA agentique comme une IA qui agit directement sur le 
 
 ## Pourquoi ce sujet
 
-> **À compléter**
->
-> Rédiger ici, avec nos mots, l'intérêt du sous-projet 2 : pourquoi un fournisseur de service voudrait proposer un agent IA, et ce que cela change pour les utilisateurs.
+Beaucoup de logiciels sont puissants mais difficiles à prendre en main. SUMO en est un bon exemple : il sait simuler l'effet d'une rue fermée, mais il faut pour cela préparer un réseau, créer des déplacements et lire des fichiers de résultats. Pour celui qui fournit un tel service, proposer un agent permet de le rendre accessible à des personnes qui n'en connaissent pas les commandes.
+
+Pour l'utilisateur, le changement est double. Il gagne du temps, puisqu'il pose sa question avec ses mots, mais il ne voit plus les étapes qui mènent à la réponse. Il doit donc pouvoir faire confiance à l'agent, et c'est ce point qui nous intéresse le plus.
 
 ## Plan de la section
 

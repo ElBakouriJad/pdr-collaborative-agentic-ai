@@ -18,11 +18,9 @@ Formulation reprise du mail de G. Lozenguez du 14 octobre 2026 : si l'on fournit
 
 ## Problématique
 
-> **Proposition de départ, à valider avec l'encadrant**
->
-> Comment encapsuler un logiciel, une librairie, une commande ou une web-app pour lui permettre d'être interfacé avec des LLM, ou d'interagir en texte directement avec des utilisateurs ou entre agents, via des protocoles dédiés ?
->
-> Cette formulation vient de l'intitulé du sujet transmis par l'encadrant. À reformuler avec nos mots une fois la bibliographie avancée.
+**Comment transformer un logiciel complexe en un agent que l'on interroge en langage courant, et comment s'assurer que ses réponses restent fidèles à ce que le logiciel a calculé ?**
+
+Cette question reprend l'intitulé du sous-projet, qui demande d'encapsuler un logiciel, une librairie, une commande ou une application web pour le relier à des LLM, à des utilisateurs ou à d'autres agents. Nous l'étudions sur un cas précis : un agent qui pilote le simulateur de trafic SUMO.
 
 ## Ce que ce site contient
 

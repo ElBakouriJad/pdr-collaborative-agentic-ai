@@ -26,7 +26,7 @@ LangGraph distingue le *workflow*, dont le chemin est fixé dans le code, de l'a
 Un outil échoue toujours. Un faux modèle, écrit à la main, répète le même appel. La limite est fixée à trois étapes. Aucun LLM n'est utilisé.
 
 - **smolagents 1.26.2** (script `src/essai_boucle.py`) : le message d'erreur est transmis au modèle. À la limite, la bibliothèque lui demande quand même de répondre. Le programme affiche « La fermeture fluidifie le trafic. | max_steps_error », alors qu'aucune simulation n'a eu lieu.
-- **OpenAI Agents SDK 0.30.0** : le modèle reçoit seulement « An error occurred while running the tool. ». À la limite, l'erreur `MaxTurnsExceeded` arrête le programme.
+- **OpenAI Agents SDK 0.30.0** (script `src/essai_boucle_openai.py`) : le modèle reçoit seulement « An error occurred while running the tool. ». À la limite, l'erreur `MaxTurnsExceeded` arrête le programme.
 - **LangChain 1.7.1** : la limite de 9 999 étapes est lue dans la documentation et dans le code. Son arrêt n'a pas été testé.
 
 ## Ce que j'en retiens pour le sujet

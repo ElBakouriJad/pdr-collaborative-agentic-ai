@@ -26,6 +26,9 @@ nav:
       - "Communiquer":
           - A2A: bibliographie/a2a.md
           - Sécurité d'A2A: bibliographie/a2a-securite.md
+      - "Spécialiser : le simulateur":
+          - Choix du simulateur: bibliographie/choix-simulateur.md
+          - SUMO: bibliographie/sumo.md
       - "Spécialiser : pourquoi":
           - CloudAPIBench: bibliographie/cloudapibench.md
           - Agent-Diff: bibliographie/agent-diff.md

@@ -13,7 +13,7 @@ Copier ce fichier pour chaque source lue, puis l'ajouter dans `nav` de `mkdocs.y
 
 ## Résumé en quelques lignes
 
-À compléter, avec nos mots.
+À compléter.
 
 ## Ce que j'en retiens pour le sujet
 
