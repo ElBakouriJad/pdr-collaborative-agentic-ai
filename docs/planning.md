@@ -12,7 +12,7 @@ Volume total du PDR : 68 h, dont 28 h pour l'étude bibliographique (semestre 1)
 
 ## Planning du semestre 1
 
-!!! info "À compléter par l'équipe"
+> **À compléter par l'équipe**
 
 | Période | Tâche | Responsable |
 |---|---|---|

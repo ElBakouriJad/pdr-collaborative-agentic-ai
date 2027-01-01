@@ -8,8 +8,9 @@ La fiche du PDR décrit l'IA agentique comme une IA qui agit directement sur le 
 
 ## Pourquoi ce sujet
 
-!!! info "À compléter"
-    Rédiger ici, avec nos mots, l'intérêt du sous-projet 2 : pourquoi un fournisseur de service voudrait proposer un agent IA, et ce que cela change pour les utilisateurs.
+> **À compléter**
+>
+> Rédiger ici, avec nos mots, l'intérêt du sous-projet 2 : pourquoi un fournisseur de service voudrait proposer un agent IA, et ce que cela change pour les utilisateurs.
 
 ## Plan de la section
 
