@@ -69,10 +69,12 @@ Une fiche de lecture par source (article, documentation, dépôt de code). Le mo
 | Rabanser et al., fiabilité des agents (ICML 2026) | Article | Jad | [Fiche](fiabilite-agents.md) |
 | Zheng et al., LLM juge (NeurIPS 2023) | Article | Jad | [Fiche](llm-juge.md) |
 | Sethi et al., invention après un échec d'outil (2026) | Prépublication | Jad | [Fiche](invention-apres-echec.md) |
+| Wang et al., *MCP-Bench* (2025) | Prépublication | Jad | [Fiche](mcp-bench.md) |
+| Bandi et al., *MCP-Atlas* (2026) | Prépublication | Jad | [Fiche](mcp-atlas.md) |
 
 ## Méthode de recherche (parties « Spécialiser » et « Évaluer »)
 
-La recherche s'est déroulée du 27 au 31 décembre 2026, avec un moteur de recherche web puis une lecture des articles, le plus souvent sur arXiv. Elle a suivi les parties de la page « Spécialiser » (choix du simulateur, interface, documentation ou entraînement, boucle et modèle), puis l'évaluation.
+La recherche s'est déroulée du 27 décembre 2026 au 1er janvier 2027, avec un moteur de recherche web puis une lecture des articles, le plus souvent sur arXiv. Elle a suivi les parties de la page « Spécialiser » (choix du simulateur, interface, documentation ou entraînement, boucle et modèle), puis l'évaluation.
 
 - **Mots-clés** : *tool learning survey*, *API hallucination documentation*, *LLM agents enterprise API*, *RAG versus fine-tuning*, *small language models agents tool use*, *agent reliability*, *LLM as a judge*, *traffic simulators comparison*
 - **Critères** : article évalué par les pairs, documentation officielle ou dépôt reconnu, avec des chiffres vérifiables dans le texte ; les prépublications et les liens avec un vendeur sont signalés dans chaque fiche
