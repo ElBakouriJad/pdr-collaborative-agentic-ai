@@ -57,6 +57,8 @@ nav:
           - Fiabilité des agents: bibliographie/fiabilite-agents.md
           - LLM juge: bibliographie/llm-juge.md
           - Invention après un échec: bibliographie/invention-apres-echec.md
+          - MCP-Bench: bibliographie/mcp-bench.md
+          - MCP-Atlas: bibliographie/mcp-atlas.md
       - Modèle de fiche de lecture: bibliographie/fiche-modele.md
   - Proposition d'action: proposition-action.md
   - Planning: planning.md
